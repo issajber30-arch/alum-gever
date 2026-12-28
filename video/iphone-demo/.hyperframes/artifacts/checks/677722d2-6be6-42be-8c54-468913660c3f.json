@@ -1,0 +1,646 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "info",
+        "message": "This HTML file has 6 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap0\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap0",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap0\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap3",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"cap4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cap4",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"cap4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"end\"> is a timeline element that contains nested <img id=\"e-logo\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#end",
+        "dataAttributes": {},
+        "sourceFile": "/Users/3isa./alum-gever/video/iphone-demo/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"end\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 1.858,
+        "selector": "#ph > i:nth-of-type(4)",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1652.53,
+          "top": 1376.7,
+          "right": 1662.56,
+          "bottom": 1634.61,
+          "width": 10.03,
+          "height": 257.91
+        },
+        "containerSelector": "#ph",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 506.05,
+          "top": 756.36,
+          "right": 1655.34,
+          "bottom": 3184.91,
+          "width": 1149.29,
+          "height": 2428.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1652.53,
+          "y": 1376.7,
+          "width": 10.03,
+          "height": 257.91
+        },
+        "firstSeen": 1.858,
+        "lastSeen": 27.869,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.858,
+          13.006,
+          27.869
+        ]
+      },
+      {
+        "selector": "#cap0 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 643.81,
+          "y": 550,
+          "width": 828.41,
+          "height": 104
+        },
+        "time": 1.858,
+        "rect": {
+          "left": 643.81,
+          "top": 550,
+          "right": 1472.22,
+          "bottom": 654,
+          "width": 828.41,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "קטלוג מלא בשלוש שפות",
+        "message": "<span> \"קטלוג מלא בשלוש שפות\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.858,
+        "lastSeen": 1.858,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.858
+        ]
+      },
+      {
+        "selector": "#cap1 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 729.41,
+          "y": 550,
+          "width": 657.22,
+          "height": 104
+        },
+        "time": 5.574,
+        "rect": {
+          "left": 729.41,
+          "top": 550,
+          "right": 1386.63,
+          "bottom": 654,
+          "width": 657.22,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "העבודות של מוחמד",
+        "message": "<span> \"העבודות של מוחמד\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.574,
+        "lastSeen": 9.29,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5.574,
+          9.29
+        ]
+      },
+      {
+        "selector": "#cap2 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 766.34,
+          "y": 550,
+          "width": 583.32,
+          "height": 104
+        },
+        "time": 13.006,
+        "rect": {
+          "left": 766.34,
+          "top": 550,
+          "right": 1349.66,
+          "bottom": 654,
+          "width": 583.32,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "שרטוט טכני ו-AR",
+        "message": "<span> \"שרטוט טכני ו-AR\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.006,
+        "lastSeen": 13.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.006
+        ]
+      },
+      {
+        "selector": "#cap3 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 776.56,
+          "y": 550,
+          "width": 562.91,
+          "height": 104
+        },
+        "time": 16.722,
+        "rect": {
+          "left": 776.56,
+          "top": 550,
+          "right": 1339.47,
+          "bottom": 654,
+          "width": 562.91,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "כל דגם, בכל צבע",
+        "message": "<span> \"כל דגם, בכל צבע\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.722,
+        "lastSeen": 16.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.722
+        ]
+      },
+      {
+        "selector": "#cap4 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 604.31,
+          "y": 550,
+          "width": 907.38,
+          "height": 104
+        },
+        "time": 20.437,
+        "rect": {
+          "left": 604.31,
+          "top": 550,
+          "right": 1511.69,
+          "bottom": 654,
+          "width": 907.38,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "מודדים ושולחים בוואטסאפ",
+        "message": "<span> \"מודדים ושולחים בוואטסאפ\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.437,
+        "lastSeen": 27.869,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          20.437,
+          24.153,
+          27.869
+        ]
+      },
+      {
+        "selector": "#e-tel",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 581.03,
+          "y": 2309.41,
+          "width": 997.94,
+          "height": 170
+        },
+        "time": 31.585,
+        "rect": {
+          "left": 581.03,
+          "top": 2309.41,
+          "right": 1578.97,
+          "bottom": 2479.41,
+          "width": 997.94,
+          "height": 170
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "052-232-3241",
+        "message": "<div> \"052-232-3241\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.585,
+        "lastSeen": 33.41,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.585,
+          33.41
+        ]
+      },
+      {
+        "selector": "#e-ml",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 578.41,
+          "y": 2501.44,
+          "width": 1003.22,
+          "height": 98
+        },
+        "time": 31.585,
+        "rect": {
+          "left": 578.41,
+          "top": 2501.44,
+          "right": 1581.63,
+          "bottom": 2599.44,
+          "width": 1003.22,
+          "height": 98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "M7md99radwan@gmail.com",
+        "message": "<div> \"M7md99radwan@gmail.com\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.585,
+        "lastSeen": 33.41,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.585,
+          33.41
+        ]
+      },
+      {
+        "selector": "#e-url",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 529.19,
+          "y": 2636.81,
+          "width": 1101.62,
+          "height": 88
+        },
+        "time": 31.585,
+        "rect": {
+          "left": 529.19,
+          "top": 2636.81,
+          "right": 1630.81,
+          "bottom": 2724.81,
+          "width": 1101.62,
+          "height": 88
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "jr-aluminium.up.railway.app",
+        "message": "<div> \"jr-aluminium.up.railway.app\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.585,
+        "lastSeen": 33.41,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.585,
+          33.41
+        ]
+      },
+      {
+        "code": "video_alpha_unread",
+        "severity": "info",
+        "time": 1.858,
+        "selector": "#scr",
+        "message": "Could not read this video's frame alpha (it is rotated, skewed or transformed in 3D), so text under it was judged as if the video were opaque.",
+        "rect": {
+          "left": 535.71,
+          "top": 786.23,
+          "right": 1625.53,
+          "bottom": 3155.14,
+          "width": 1089.82,
+          "height": 2368.91
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "scr",
+          "data-start": "0",
+          "data-duration": "33.443",
+          "data-track-index": "1",
+          "data-end": "33.443",
+          "data-has-audio": "false",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 535.71,
+          "y": 786.23,
+          "width": 1089.82,
+          "height": 2368.91
+        },
+        "firstSeen": 1.858,
+        "lastSeen": 33.41,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          1.858,
+          5.574,
+          9.29,
+          13.006,
+          16.722,
+          20.437,
+          24.153,
+          27.869,
+          31.585,
+          33.41
+        ]
+      }
+    ],
+    "duration": 33.443,
+    "samples": [
+      1.858,
+      5.574,
+      9.29,
+      13.006,
+      16.722,
+      20.437,
+      24.153,
+      27.869,
+      31.585,
+      33.41
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 10,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.858,
+      9.29,
+      16.722,
+      24.153,
+      31.585
+    ],
+    "checked": 8,
+    "passed": 8
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"jr-aluminium.up.railway.app\" (5 words) is on screen 1.88 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "jr-aluminium.up.railway.app",
+        "selector": "#e-url",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 529.19,
+          "y": 2636.81,
+          "width": 1101.62,
+          "height": 88
+        },
+        "time": 31.571,
+        "words": 5,
+        "seconds": 1.876,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 31.197,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.322,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.446,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.571,
+            "opacity": 0.58,
+            "heightPx": 88
+          },
+          {
+            "time": 31.696,
+            "opacity": 0.86,
+            "heightPx": 88
+          },
+          {
+            "time": 31.821,
+            "opacity": 0.99,
+            "heightPx": 88
+          },
+          {
+            "time": 31.946,
+            "opacity": 1,
+            "heightPx": 88
+          },
+          {
+            "time": 32.944,
+            "opacity": 1,
+            "heightPx": 88
+          },
+          {
+            "time": 33.069,
+            "opacity": 1,
+            "heightPx": 88
+          },
+          {
+            "time": 33.193,
+            "opacity": 1,
+            "heightPx": 88
+          },
+          {
+            "time": 33.318,
+            "opacity": 1,
+            "heightPx": 88
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 268
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

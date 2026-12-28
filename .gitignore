@@ -6,3 +6,9 @@ tests/shots/
 video/out-*/
 .omc/
 tests/.dump.jsonl
+video/out/
+video/iphone-demo*/assets/*.mp4
+video/iphone-demo*/assets/*.wav
+video/iphone-demo*/snapshots/
+video/iphone-demo*/node_modules/
+video/iphone-demo*/.cap/

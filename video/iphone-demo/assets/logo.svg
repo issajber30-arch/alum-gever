@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 262 632 396" role="img" aria-label="AG"><defs>
+  <linearGradient id="m1a" gradientUnits="userSpaceOnUse" x1="330" y1="600" x2="930" y2="520"><stop offset="0" stop-color="#c4c6c7"></stop><stop offset=".3" stop-color="#f4f4f2"></stop><stop offset=".48" stop-color="#c9cbcc"></stop><stop offset=".68" stop-color="#8d949b"></stop><stop offset="1" stop-color="#74797f"></stop></linearGradient>
+  <linearGradient id="m1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6f74"></stop><stop offset=".6" stop-color="#9ba1a7"></stop><stop offset="1" stop-color="#7f858c"></stop></linearGradient></defs>
+  
+  <g stroke="#fff" stroke-opacity=".45" stroke-width="1.6"><path d="M626 374C655 312 712 273 780 273C832 273 878 293 911 330L868 374C845 351 815 338 780 338C722 338 678 378 668 441Z" fill="url(#m1b)"></path><path d="M585 440L455 628L537 628L618 497Z" fill="url(#m1b)"></path><path d="M324 628L566 277L722 530C745 565 775 578 805 578C845 578 868 552 868 515L868 503L778 503L742 440L930 440L930 520C930 595 875 642 800 642C745 642 700 618 668 570L562 395L408 628Z" fill="url(#m1a)"></path></g></svg>

@@ -2,27 +2,37 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>אלום גבר</title>
-<meta name="claude:search" content="Aluminium works catalogue and workshop tool in Hebrew, Arabic and English. Browse windows, doors, showers and profiles, preview RAL colours, measure an opening from a photo, and get a cut list with bar lengths, glass sizes and materials to buy. Customers save their choices and send them by WhatsApp. Industrial graphite and brushed metal look.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<title>אלום גבר · JR Aluminium</title>
+<meta name="claude:search" content="Aluminium works catalogue and workshop tool in Hebrew, Arabic and English. Browse windows, doors, showers and profiles, preview RAL colours, see finished projects, measure an opening from a photo, and get a cut list with bar lengths, glass sizes and materials to buy. Customers save their choices and send them by WhatsApp. Industrial graphite and brushed metal look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0E1012">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Alexandria:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="boot.js"></script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><i></i><span><b></b> mm // RAL 7016</span></div>
+<div id="prog" aria-hidden="true"></div>
 <header>
-  <a class="brand" href="#home" aria-label="אלום גבר"><span id="mark"></span><b>אלום <i>גבר</i></b></a>
+  <a class="brand" href="#home" aria-label="אלום גבר JR Aluminium"><span id="mark"></span><span class="wm"><b>אלום <i>גבר</i></b><small>JR Aluminium</small></span></a>
   <nav id="nav"></nav>
   <button id="search" data-a="search"></button>
+  <span id="acct"></span>
   <div id="lang" role="group" aria-label="Language"></div>
 </header>
 <main id="main" tabindex="-1"><p style="padding:24px">אלום גבר, כל סוגי עבודות האלומיניום</p></main>
 <dialog id="sheet"></dialog>
 <dialog id="finder"></dialog>
+<dialog id="lb" aria-label="Photo"></dialog>
 <div id="toast" role="status"></div>
 <script src="catalog.js"></script>
 <script src="engine.js"></script>
 <script src="i18n.js"></script>
 <script src="draw.js"></script>
 <script src="app.js"></script>
+<script src="ar.js" defer></script>
 </body>
 </html>

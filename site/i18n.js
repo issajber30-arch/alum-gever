@@ -4,7 +4,7 @@ const I18N = {
 'בהזזה ב־4 כנפיים יש לאשר מול ספק הפרופילים את פרופיל המפגש האמצעי ואת מספר הידיות.':['في السحّاب بأربع درف، يجب تأكيد بروفيل الالتقاء الأوسط وعدد المقابض مع مورّد البروفيلات.','For 4-panel sliding, confirm the centre meeting profile and the number of handles with the profile supplier.'],
 'המידה גדולה מדי (עד 20 מטר)':['المقاس كبير جدًا (حتى 20 مترًا)','Size too large (up to 20 m)'],'כניסת הזכוכית חייבת להיות גדולה מ־0 וקטנה מגובה סרגל הזיגוג':['يجب أن يكون دخول الزجاج أكبر من 0 وأصغر من ارتفاع الباركلوز','Glass bite must be more than 0 and less than the glazing bead height'],'כניסת הזכוכית חייבת להיות גדולה מ־0 וקטנה מרוחב פרופיל הכנף':['يجب أن يكون دخول الزجاج أكبر من 0 وأصغر من عرض بروفيل الدرفة','Glass bite must be more than 0 and less than the sash profile width'],
 'כניסת זכוכית לפרופיל הקיר':['دخول الزجاج في بروفيل الجدار','Glass bite into wall profile'],
-'ביטול':['تراجع','Undo'],'קטלוג':['الكتالوج','Catalogue'],'צבעים':['الألوان','Colours'],'מדידה':['القياس','Measure'],'חיתוך':['القص','Cutting'],'הבחירה שלי':['اختياراتي','My choice'],'צבע':['اللون','Colour'],
+'ביטול':['تراجع','Undo'],'קטלוג':['الكتالوج','Catalogue'],'צבעים':['الألوان','Colours'],'מדידה':['القياس','Measure'],'חיתוך':['القص','Cutting'],'הבחירה שלי':['اختياراتي','Spec sheet'],'צבע':['اللون','Colour'],
 'אלום גבר':['אלום גבר','אלום גבר'],'כל סוגי עבודות האלומיניום':['جميع أعمال الألمنيوم','All kinds of aluminium work'],'בוחרים דגם וצבע, מודדים את הפתח ומקבלים רשימת חיתוך מפורטת.':['اختر الموديل واللون، قِس الفتحة واحصل على قائمة قص مفصّلة.','Pick a model and colour, measure the opening and get a detailed cut list.'],
 'לקטלוג':['إلى الكتالوج','Open catalogue'],'חישוב חיתוך':['حساب القص','Calculate cuts'],'בוחרים דגם':['اختر الموديل','Pick a model'],'חלונות, דלתות, מקלחונים ופרופילים':['نوافذ وأبواب وكبائن دوش وبروفيلات','Windows, doors, showers and profiles'],'בוחרים צבע':['اختر اللون','Pick a colour'],'מניפת RAL מלאה עם תצוגה חיה':['ألوان RAL مع معاينة مباشرة','RAL colours with a live preview'],'מודדים':['قِس','Measure'],'בסרט מדידה או מתמונה באייפון':['بشريط القياس أو من صورة بالآيفون','With a tape or from an iPhone photo'],'חותכים':['قُص','Cut'],'אורך כל חלק וכמה חומר לקנות':['طول كل قطعة وكمية المواد','Every length and how much to buy'],
 'חיפוש':['بحث','Search'],'חיפוש דגם, צבע, פרופיל או מידה':['ابحث عن موديل أو لون أو بروفيل أو مقاس','Search models, colours, profiles or a size'],'הדף והפתח לא מסתדרים יחד. בדקו את הפינות ושהדף שטוח במישור הפתח':['الورقة والفتحة غير متوافقتين. تحقق من الزوايا وأن الورقة مسطحة على مستوى الفتحة','The sheet and the opening do not agree. Check the corners, and that the sheet lies flat in the plane of the opening'],'הכול':['الكل','All'],'דוגמה':['مثال','Sample'],'לא נמצאו תוצאות':['لا توجد نتائج','No results'],'מק״ט':['رقم الصنف','Code'],'מידות':['المقاسات','Dimensions'],'אורך מוט':['طول القضيب','Bar length'],'כל הצבעים':['كل الألوان','All colours'],'זה מוצא חן בעיניי':['هذا يعجبني','I like this one'],'חישוב חיתוך לדגם הזה':['حساب القص لهذا الموديل','Calculate cuts for this model'],'סגירה':['إغلاق','Close'],
@@ -24,3 +24,72 @@ const I18N = {
 'משקוף':['إطار','frame'],'כנף':['درفة','sash'],'חלוקה':['قاطع','mullion'],'סרגל':['باركلوز','bead'],'קיר':['جدار','wall'],'מסילה':['سكة','track'],'סף':['عتبة','sill'],
 'זכוכית כנף':['زجاج الدرفة','Sash glass'],'זכוכית קבועה':['زجاج ثابت','Fixed glass'],'זכוכית מחוסמת':['زجاج مقسّى','Toughened glass'],'גלגלים':['عجلات','Rollers'],'ידית / סגר':['مقبض / قفل','Handle / latch'],'ידית':['مقبض','Handle'],'מברשת איטום':['فرشاة عزل','Brush seal'],'צירים':['مفصلات','Hinges'],'גומי איטום':['مطاط عزل','Rubber seal'],'פס איטום':['شريط عزل','Seal strip'],'יח׳':['قطعة','pcs']
 };
+/* site v2: home paths, our work, client requests, owner tools */
+Object.assign(I18N, {
+'יצירת קשר':['تواصل','Contact'],'העבודות שלנו':['أعمالنا','Our work'],'עבודות':['أعمالنا','Our work'],'כניסת בעל העסק':['دخول صاحب العمل','Owner login'],
+'גוון לתצוגה':['لون المعاينة','Preview colour'],'גווני RAL':['لون RAL','RAL colours'],'דגמים בקטלוג':['موديل في الكتالوج','Catalogue models'],'רשימת חיתוך במילימטרים':['قائمة قص بالمليمتر','Cut lists to the millimetre'],
+'ללקוחות':['للزبائن','For clients'],'בוחרים, רואים בצבע, שולחים':['اختر، شاهد باللون، أرسل','Choose, see it in colour, send'],'קטלוג, מניפת RAL ותצוגה חיה. בוחרים מה שאוהבים ושולחים בקשה בוואטסאפ.':['كتالوج وألوان RAL ومعاينة مباشرة. اختر ما يعجبك وأرسل طلبك عبر واتساب.','Catalogue, RAL colours and a live preview. Pick what you like and send a request on WhatsApp.'],
+'לסדנה':['للورشة','For the workshop'],'מידה, חיתוך וחומר':['القياس والقص والمواد','Measure, cut, material'],'מכניסים מידה ומקבלים אורך כל חלק, מוטות לקנות ותוכנית חיתוך.':['أدخل المقاس واحصل على طول كل قطعة وعدد القضبان وخطة القص.','Enter a size and get every piece length, the bars to buy and a cutting plan.'],
+'פרויקטים שהושלמו':['مشاريع منجزة','Finished projects'],'לכל העבודות':['كل الأعمال','All work'],'החל מ־':['ابتداءً من','From'],
+'תמונות של עבודות שהושלמו יופיעו כאן בקרוב. בינתיים אפשר לעיין בקטלוג.':['ستظهر هنا قريبًا صور أعمال منجزة. حتى ذلك الحين تصفّح الكتالوج.','Photos of finished work will appear here soon. Meanwhile, browse the catalogue.'],
+'הגלריה בדרך':['المعرض قادم قريبًا','The gallery is on its way'],'הגלריה לא זמינה כרגע':['المعرض غير متاح حاليًا','The gallery is not available right now'],'תמונה':['صورة','Photo'],
+'חלונות, דלתות, מקלחונים ופרגולות שמוחמד גבר תכנן, ייצר והתקין.':['نوافذ وأبواب وكبائن دوش وبرجولات صمّمها وصنعها وركّبها محمد جابر.','Windows, doors, showers and pergolas designed, made and installed by Mohammad Jaber.'],
+'טוען…':['جارٍ التحميل…','Loading…'],'בעל העסק':['صاحب العمل','The owner'],'מוחמד גבר':['محمد جابر','Mohammad Jaber'],'מתכנן, מייצר ומתקין בעצמו כל עבודה.':['يصمّم ويصنع ويركّب كل عمل بنفسه.','Designs, makes and installs every job himself.'],
+'הקודמת':['السابقة','Previous'],'הבאה':['التالية','Next'],'הבקשה נשמרה אצלנו. נחזור אליכם.':['وصلنا طلبك. سنعود إليك.','Your request is saved. We will get back to you.'],
+'לנסות שוב':['حاول مرة أخرى','Try again'],'כניסה בקוד לטלפון':['الدخول برمز إلى الهاتف','Sign in with a phone code'],'מספר הטלפון של בעל העסק':['رقم هاتف صاحب العمل','Owner phone number'],'איך לשלוח את הקוד?':['كيف نرسل الرمز؟','How should we send the code?'],
+'שליחת קוד':['إرسال الرمز','Send code'],'שלחנו קוד אל':['أرسلنا رمزًا إلى','We sent a code to'],'הקוד שקיבלתם':['الرمز الذي وصلك','The code you received'],'כניסה':['دخول','Sign in'],'מספר אחר':['رقم آخر','Another number'],'יציאה':['خروج','Sign out'],
+'שלום מוחמד':['أهلًا محمد','Hello Mohammad'],'כלי בעל העסק':['أدوات صاحب العمل','Owner tools'],
+'השרת לא זמין':['الخادم غير متاح','Server not reachable'],'אפשר להמשיך לעבוד בקטלוג ובחישוב החיתוך. הכלים של בעל העסק יחזרו כשהשרת יעלה.':['يمكنك متابعة العمل في الكتالوج وحساب القص. ستعود أدوات صاحب العمل عندما يعمل الخادم.','You can keep using the catalogue and the cut calculator. Owner tools come back when the server is up.'],
+'כניסה בקוד עוד לא הוגדרה':['الدخول بالرمز غير مُعدّ بعد','Code sign-in is not configured yet'],'צריך להגדיר בשרת את שירות שליחת הקודים ואת מספר הטלפון של בעל העסק.':['يجب إعداد خدمة إرسال الرموز ورقم هاتف صاحب العمل في الخادم.','The server needs the code-sending service and the owner phone number set up.'],
+'התקשרות':['اتصال','Call'],'סטטוס':['الحالة','Status'],'חדשה':['جديد','New'],'נוצר קשר':['تم التواصل','Contacted'],'נסגרה':['تمت الصفقة','Won'],'לא רלוונטית':['غير مناسب','Lost'],
+'פניות':['الطلبات','Requests'],'קטלוג ומחירים':['الكتالوج والأسعار','Catalogue and prices'],'גלריה':['المعرض','Gallery'],
+'אין פניות כאן':['لا توجد طلبات هنا','No requests here'],'בקשות שלקוחות שולחים מהאתר יופיעו כאן.':['ستظهر هنا الطلبات التي يرسلها الزبائن من الموقع.','Requests that clients send from the site appear here.'],
+'שמירת החישוב הנוכחי':['حفظ الحساب الحالي','Save the current calculation'],'שם העבודה':['اسم العمل','Job title'],'לקוח':['الزبون','Client'],'שמירת עבודה':['حفظ العمل','Save job'],'לשנות את החישוב':['تعديل الحساب','Change the calculation'],
+'עבודות שמורות':['أعمال محفوظة','Saved jobs'],'פתיחה':['فتح','Open'],'מחיקה':['حذف','Delete'],'עוד אין עבודות שמורות.':['لا توجد أعمال محفوظة بعد.','No saved jobs yet.'],
+'פריטים ומחירים':['المنتجات والأسعار','Items and prices'],'מחיר ליחידה לפני מע״מ. פריט מוסתר לא יופיע ללקוחות.':['سعر الوحدة قبل الضريبة. المنتج المخفي لا يظهر للزبائن.','Unit price before VAT. Hidden items are not shown to clients.'],
+'תמונת פריט':['صورة المنتج','Item photo'],'עוד לא בשרת':['ليس على الخادم بعد','Not on the server yet'],'מחיר':['السعر','Price'],'מוצג':['ظاهر','Shown'],'שמירה':['حفظ','Save'],
+'הורדות פרופיל לפי מערכת':['خصومات البروفيل حسب النظام','Profile deductions per system'],'מילימטרים. משמש את חישוב החיתוך של כל המכשירים.':['بالمليمتر. يُستخدم في حساب القص على كل الأجهزة.','Millimetres. Used by the cut calculator on every device.'],'שמירת ההורדות':['حفظ الخصومات','Save deductions'],
+'גלריית העבודות':['معرض الأعمال','Work gallery'],'הוספת תמונות':['إضافة صور','Add photos'],'אפשר לבחור כמה תמונות מהגלריה בטלפון. מיקום ופרטי מצלמה נמחקים בשרת.':['يمكنك اختيار عدة صور من معرض الهاتف. يحذف الخادم الموقع وبيانات الكاميرا.','Pick several photos from your phone. The server removes location and camera data.'],
+'מוסתר':['مخفي','Hidden'],'מוצג באתר':['ظاهر في الموقع','Shown on the site'],'למעלה':['إلى الأعلى','Move up'],'למטה':['إلى الأسفل','Move down'],
+'עוד אין תמונות':['لا توجد صور بعد','No photos yet'],'צלמו עבודה גמורה והעלו אותה מכאן.':['صوّر عملًا منجزًا وارفعه من هنا.','Photograph a finished job and upload it here.'],
+'מעלה':['جارٍ الرفع','Uploading'],'חלק מהקבצים דולגו: רק תמונות עד 15MB.':['تم تخطي بعض الملفات: صور فقط حتى 15MB.','Some files were skipped: images up to 15 MB only.'],
+'העבודה נפתחה':['تم فتح العمل','Job opened'],'למחוק את העבודה?':['حذف هذا العمل؟','Delete this job?'],'נשמר':['تم الحفظ','Saved'],'למחוק את התמונה לצמיתות?':['حذف الصورة نهائيًا؟','Delete this photo for good?'],
+'התמונה עלתה. לחצו שמירה.':['تم رفع الصورة. اضغط حفظ.','Photo uploaded. Press Save.'],'העבודה נשמרה':['تم حفظ العمل','Job saved'],
+'חלק מהשדות לא תקינים.':['بعض الحقول غير صحيحة.','Some fields are not valid.'],'פג תוקף הכניסה. יש להיכנס שוב.':['انتهت الجلسة. يرجى الدخول مرة أخرى.','Your session ended. Please sign in again.'],
+'הבקשה נחסמה. רעננו את הדף ונסו שוב.':['تم حظر الطلب. حدّث الصفحة وحاول مرة أخرى.','The request was blocked. Reload the page and try again.'],'הפריט כבר לא קיים.':['هذا العنصر لم يعد موجودًا.','This no longer exists.'],
+'פריט עם המזהה הזה כבר קיים.':['يوجد عنصر بهذا المعرّف.','An item with this id already exists.'],'הקובץ גדול מדי.':['الملف كبير جدًا.','The file is too large.'],'סוג התמונה לא נתמך.':['نوع الصورة غير مدعوم.','This image type is not supported.'],'לא נבחרה תמונה.':['لم يتم اختيار صورة.','No photo was chosen.'],
+'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.':['محاولات كثيرة. حاول بعد بضع دقائق.','Too many tries. Try again in a few minutes.'],'יותר מדי קודים שגויים. נסו שוב בעוד 15 דקות.':['رموز خاطئة كثيرة. حاول بعد 15 دقيقة.','Too many wrong codes. Try again in 15 minutes.'],
+'הקוד שגוי. נסו שוב.':['الرمز خاطئ. حاول مرة أخرى.','Wrong code. Try again.'],'שליחת קודים עוד לא הוגדרה בשרת.':['إرسال الرموز غير مُعدّ في الخادم بعد.','Code sending is not set up on the server yet.'],
+'תקלה בשרת. נסו שוב בעוד רגע.':['خلل في الخادم. حاول بعد قليل.','Server error. Try again in a moment.'],'השרת לא ענה בזמן. נסו שוב.':['الخادم لم يرد في الوقت. حاول مرة أخرى.','The server did not answer in time. Try again.'],
+'אין חיבור לשרת.':['لا يوجد اتصال بالخادم.','No connection to the server.'],'משהו השתבש. נסו שוב.':['حدث خطأ ما. حاول مرة أخرى.','Something went wrong. Try again.']
+});
+Object.assign(I18N, {
+'מערכות אלומיניום // סטודיו מפרט דיגיטלי':['أنظمة ألمنيوم // استوديو مواصفات رقمي','Aluminium systems // Digital spec studio'],
+'עבודות אלומיניום בדיוק של מילימטר.':['أعمال ألمنيوم بدقة المليمتر.','Aluminium work, precise to the millimetre.'],
+'חלונות, דלתות, מקלחונים ופרגולות בתכנון, ייצור והתקנה של מוחמד גבר. בוחרים דגם וגוון, מודדים, ומקבלים רשימת חיתוך מפורטת.':['نوافذ وأبواب وكبائن دوش وبرجولات من تصميم وتصنيع وتركيب محمد جابر. اختر الموديل واللون، قِس، واحصل على قائمة قص مفصّلة.','Windows, doors, showers and pergolas, designed, made and installed by Mohammad Jaber. Pick a model and colour, measure, and get a detailed cut list.'],
+'לגלות את הקטלוג':['استكشف الكتالوج','Explore the catalogue'],'מדידה ורשימת חיתוך':['القياس وقائمة القص','Measure & cut list'],
+'שפות: עברית, ערבית, אנגלית':['لغات: العبرية، العربية، الإنجليزية','Languages: Hebrew, Arabic, English'],
+'חתך פרופיל':['مقطع البروفيل','Profile section'],'גימור':['التشطيب','Finish'],'גוון RAL':['لون RAL','RAL colour'],'אנודייז טבעי':['أنودايز طبيعي','Clear anodised'],'שמפניה':['شمبانيا','Champagne'],'ברונזה':['برونزي','Bronze'],'שחור מט':['أسود مطفي','Matte black'],'מוברש':['مصقول بالفرشاة','Brushed'],
+'חתך להמחשה. המידות W, H ועובי הדופן t לפי קטלוג הספק.':['مقطع توضيحي. المقاسات W و H وسماكة الجدار t حسب كتالوج المورّد.','Illustrative section. W, H and wall thickness t come from the supplier catalogue.'],
+'גימור ואור':['التشطيب والضوء','Finish & light'],'איך כל גימור מחזיר אור':['كيف يعكس كل تشطيب الضوء','How each finish takes the light'],'גררו את האור על פני הגימורים כדי לראות איך כל משטח מחזיר אור.':['اسحب الضوء فوق التشطيبات لترى كيف يعكس كل سطح الضوء.','Drag the light across the finishes to see how each surface reflects it.'],'מיקום האור':['موضع الضوء','Light position'],
+'סינון':['تصفية','Filter'],'הצגת תוצאות':['عرض النتائج','Show results'],'קטגוריה':['الفئة','Category'],'מערכת':['النظام','System'],'כל המערכות':['كل الأنظمة','All systems'],
+'בקשת הצעת מחיר':['طلب عرض سعر','Request a quote'],'ייצוא מפרט PDF':['تصدير المواصفات PDF','Export spec PDF'],'מפרט':['المواصفات','Spec']
+});
+Object.assign(I18N, {
+'מידות להמחשה בלבד, ביחידות שרטוט. מידות אמיתיות לפי קטלוג הספק.':['المقاسات توضيحية فقط بوحدات الرسم. المقاسات الحقيقية حسب كتالوج المورّد.','Illustrative dimensions in drawing units only. Real sizes come from the supplier catalogue.'],
+'רזולוציית רשימת החיתוך':['دقة عرض قائمة القص','Cut-list resolution'],'כנפיים':['درف','panels']
+});
+Object.assign(I18N, {
+'צפייה בחלל שלכם (AR)':['شاهده في مكانك (AR)','View in your room (AR)'],'פתחו את הדף בטלפון כדי לצפות ב־AR':['افتح الصفحة على الهاتف للمشاهدة بتقنية AR','Open on a phone for AR'],'AR לא זמין במכשיר הזה':['تقنية AR غير متاحة على هذا الجهاز','AR is not available on this device']
+});
+Object.assign(I18N, { 'הקישו לצפייה ב־AR':['اضغط للمشاهدة بتقنية AR','Tap to view in AR'] });
+Object.assign(I18N, {
+'כניסת בעלים':['دخول صاحب العمل','Owner sign-in'],'נשלח קוד חד־פעמי לטלפון של בעל העסק.':['سنرسل رمزًا لمرة واحدة إلى هاتف صاحب العمل.','We will send a one-time code to the owner phone.'],'מספר טלפון':['رقم الهاتف','Phone number'],
+'שלחנו קוד בן 6 ספרות אל':['أرسلنا رمزًا من 6 أرقام إلى','We sent a 6-digit code to'],'שליחה חוזרת בעוד':['إعادة الإرسال بعد','Resend in'],'שניות':['ثانية','s'],'שליחת קוד חדש':['إرسال رمز جديد','Send a new code'],
+'קוד חדש נשלח':['تم إرسال رمز جديد','New code sent'],'מספר טלפון לא תקין':['رقم الهاتف غير صحيح','Phone number is not valid'],'חזרה לאתר':['العودة إلى الموقع','Back to the site'],
+'ראשי':['الرئيسية','Home'],'מה עושים היום?':['ماذا سنعمل اليوم؟','What is on today?'],'הקטלוג במצב בעלים: מחירים, הצגה ותמונות נערכים ישר על הכרטיסים.':['الكتالوج في وضع صاحب العمل: الأسعار والإظهار والصور تُعدَّل مباشرة على البطاقات.','The catalogue opens in owner mode: edit prices, visibility and photos right on the cards.'],
+'פניות חדשות':['طلبات جديدة','New requests'],'בסך הכול':['بالمجمل','in total'],'תמונות בגלריה':['صور في المعرض','Gallery photos'],'פריטים בקטלוג':['منتجات في الكتالوج','Catalogue items'],'מוצגים / סה״כ':['ظاهرة / المجموع','shown / total'],
+'רשימת חיתוך חדשה':['قائمة قص جديدة','New cut list'],'העלאת תמונות עבודה':['رفع صور الأعمال','Upload work photos'],
+'מצב בעלים: שינויים נשמרים לכל הלקוחות.':['وضع صاحب العمل: التغييرات تظهر لكل الزبائن.','Owner mode: changes are saved for every client.'],'לדף הבית של הבעלים':['إلى صفحة صاحب العمل','To the owner home']
+});
+Object.assign(I18N, { 'עבודות אמיתיות שמוחמד גבר תכנן, ייצר והתקין.':['أعمال حقيقية صمّمها وصنعها وركّبها محمد جابر.','Real jobs designed, made and installed by Mohammad Jaber.'] });

@@ -5,7 +5,7 @@
     "start": "node server/index.js",
     "test:server": "NODE_ENV=test node --test tests/server/*.test.js",
     "test": "node tests/test.js && node tests/ui.js",
-    "verify": "node tests/dump.js > tests/.dump.jsonl && python3 tests/verify_math.py tests/.dump.jsonl && python3 tests/verify_bars_optimal.py tests/.dump.jsonl"
+    "verify": "node tests/verify_catalog.js && node tests/test.js && node tests/dump.js > tests/.dump.jsonl && python3 tests/verify_math.py tests/.dump.jsonl && python3 tests/verify_bars_optimal.py tests/.dump.jsonl"
   },
   "devDependencies": {
     "pg-mem": "3.0.14",

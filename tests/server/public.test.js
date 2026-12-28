@@ -100,3 +100,18 @@ test('unknown api route -> json 404; errors never leak stacks', async () => {
   console.error = orig;
   assert.deepEqual(e.body, { error: 'server_error' });
 });
+
+test('AR vendor modules are served as JS and CSP allows blob: model fetches', async () => {
+  for (const f of ['ar.js', 'vendor/three/three.module.min.js', 'vendor/three/exporters/USDZExporter.js', 'vendor/model-viewer/model-viewer.min.js']) {
+    const r = await t.api.get('/' + f).expect(200);
+    assert.match(r.headers['content-type'], /javascript/);
+  }
+  const csp = (await t.api.get('/health')).headers['content-security-policy'];
+  assert.match(csp, /connect-src 'self' blob:/);
+  assert.doesNotMatch(csp, /unsafe-eval|wasm-unsafe-eval|cdn/);
+});
+
+test('/login serves the site page', async () => {
+  const r = await t.api.get('/login').expect(200);
+  assert.match(r.headers['content-type'], /html/);
+});

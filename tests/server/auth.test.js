@@ -129,3 +129,13 @@ test('verify: 30 wrong codes a day for one phone lock it from every IP', async (
   const r = await t.api.post('/api/auth/verify').set('x-forwarded-for', '8.8.8.8').send({ phone: OWNER, code: CODE });
   assert.equal(r.status, 429); assert.equal(r.body.error, 'locked');
 });
+
+test('configured with an API key instead of the auth token', async () => {
+  const saved = process.env.TWILIO_AUTH_TOKEN;
+  delete process.env.TWILIO_AUTH_TOKEN;
+  try {
+    assert.equal((await t.api.get('/api/auth/me')).body.configured, false);
+    process.env.TWILIO_API_KEY_SID = 'SKfake'; process.env.TWILIO_API_KEY_SECRET = 'fake';
+    assert.equal((await t.api.get('/api/auth/me')).body.configured, true);
+  } finally { process.env.TWILIO_AUTH_TOKEN = saved; delete process.env.TWILIO_API_KEY_SID; delete process.env.TWILIO_API_KEY_SECRET; }
+});

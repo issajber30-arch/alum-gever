@@ -19,7 +19,8 @@ function normPhone(raw) {
 const env = () => process.env;
 const configured = () => {
   const e = env();
-  return !!(e.TWILIO_ACCOUNT_SID && e.TWILIO_AUTH_TOKEN && e.TWILIO_VERIFY_SID && e.OWNER_PHONE && (e.SESSION_SECRET || '').length >= 32);
+  const creds = e.TWILIO_AUTH_TOKEN || (e.TWILIO_API_KEY_SID && e.TWILIO_API_KEY_SECRET); // auth token, or a revocable API key (preferred)
+  return !!(e.TWILIO_ACCOUNT_SID && creds && e.TWILIO_VERIFY_SID && e.OWNER_PHONE && (e.SESSION_SECRET || '').length >= 32);
 };
 const isOwnerPhone = n => !!n && n === (normPhone(env().OWNER_PHONE) || env().OWNER_PHONE);
 // HMAC keyed by SESSION_SECRET: a DB leak alone cannot be turned into a cookie
@@ -33,7 +34,9 @@ const setCookie = (res, value, maxAgeSec) =>
   res.setHeader('set-cookie', `${COOKIE}=${value}; Max-Age=${maxAgeSec}; Path=/; HttpOnly; SameSite=Strict${process.env.NODE_ENV === 'test' ? '' : '; Secure'}`);
 
 module.exports = function auth({ db, twilio }) {
-  const client = () => twilio || (twilio = require('twilio')(env().TWILIO_ACCOUNT_SID, env().TWILIO_AUTH_TOKEN));
+  const client = () => twilio || (twilio = env().TWILIO_API_KEY_SID && env().TWILIO_API_KEY_SECRET
+    ? require('twilio')(env().TWILIO_API_KEY_SID, env().TWILIO_API_KEY_SECRET, { accountSid: env().TWILIO_ACCOUNT_SID })
+    : require('twilio')(env().TWILIO_ACCOUNT_SID, env().TWILIO_AUTH_TOKEN));
   const verifySvc = () => client().verify.v2.services(env().TWILIO_VERIFY_SID);
   const count = async (kind, subject, since) =>
     Number((await db.q('SELECT count(*) AS n FROM auth_attempts WHERE kind=$1 AND subject=$2 AND at>$3', [kind, subject, new Date(since)])).rows[0].n);

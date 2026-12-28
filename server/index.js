@@ -9,7 +9,7 @@ const SITE = path.join(__dirname, '..', 'site');
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
 
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; " +
-  "script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+  "script-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 function headers(req, res, next) {
   res.set({ 'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin',
     'strict-transport-security': 'max-age=31536000', 'permissions-policy': 'camera=(), microphone=(), geolocation=()', 'cross-origin-opener-policy': 'same-origin' });
@@ -86,6 +86,7 @@ function createApp({ db, twilio, s3 }) {
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
   app.get('/CONTRACT.md', (req, res) => res.status(404).end());
+  app.get('/login', (req, res) => res.sendFile(require('path').join(SITE, 'index.html'))); // owner login page, the app opens #owner
   app.use(express.static(SITE, { index: 'index.html' }));
 
   // eslint-disable-next-line no-unused-vars
@@ -106,4 +107,4 @@ async function main() {
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
 
-module.exports = { createApp };
+module.exports = { createApp, CSP };

@@ -9,7 +9,7 @@ All server data is untrusted text in the UI: render with `esc()` or `textContent
 | Method | Path | Body / query | Returns |
 |---|---|---|---|
 | GET | /health | | `{ ok: true }` |
-| GET | /api/catalog | | `{ items: Item[], params: { [systemId]: { [key]: number } } }` — only published items; params override catalog.js defaults. Cache 60 s. |
+| GET | /api/catalog | | `{ items: Item[], params: { [systemId]: { [key]: number } }, profiles: { series, supplier, code, name, img }[] }` (profiles = series profiles with `public: true` only; never parts, deductions, glass or hardware) — only published items; params override catalog.js defaults. Cache 60 s. |
 | GET | /api/gallery | | `{ photos: Photo[] }` published, by sort |
 | GET | /media/:key | | image (webp), `cache-control: public, max-age=31536000, immutable`. key = `[a-z0-9-]{8,64}` + optional `-w640|-w1280|-w2560` |
 | POST | /api/leads | `Lead` | `201 { id }`. Rate limit 5/IP/hour, 30/IP/day. Honeypot field `website` must be empty (else 201 and dropped). Max body 32 KB. |

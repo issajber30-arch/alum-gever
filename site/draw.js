@@ -113,3 +113,90 @@ function unitSvg(res, o, color, labels) {
   ${dim(`M${x0} ${yb}H${x0 + w}M${x0} ${yb - 7}v14M${x0 + w} ${yb - 7}v14`, x0 + w / 2, yb + 24, labels.w)}
   ${dim(`M${xb} ${y0}V${y0 + h}M${xb - 7} ${y0}h14M${xb - 7} ${y0 + h}h14`, xb - 12, y0 + h / 2, labels.h, true)}</svg>`;
 }
+
+/* CAD-style elevation for quotes: black on white, mm in, cm labels out. elevation(spec, opts) -> SVG string. */
+function elevation(spec, opts) {
+  const s = spec || {}, lang = (opts && opts.lang) || 'he', id = 'e' + ++uid;
+  if (s.kind === 'special') return '';
+  const num = (v, d) => { v = Number(v); return Number.isFinite(v) ? v : d; };
+  const W = Math.min(Math.max(num(s.w, 1000), 1), 20000), H = Math.min(Math.max(num(s.h, 1000), 1), 20000), B = Math.min(Math.max(num(s.box, 0), 0), 5000);
+  const kind = ['sliding', 'casement', 'tilt', 'fixed', 'door', 'shower', 'shutter'].includes(s.kind) ? s.kind : 'fixed';
+  const n = Math.min(8, Math.max(1, Math.round(num(s.panels, kind === 'door' ? 1 : 2)))), tracks = num(s.tracks, 0);
+  const L = ({ he: { tracks: 'מסילות', fixed: 'קבוע', box: 'ארגז', net: 'רשת' }, ar: { tracks: 'مسارات', fixed: 'ثابت', box: 'علبة', net: 'شبك' }, en: { tracks: 'tracks', fixed: 'Fixed', box: 'Box', net: 'Net' } })[lang] || {};
+  const T = Object.assign({ tracks: 'tracks', fixed: 'Fixed', box: 'Box', net: 'Net' }, L);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const cm = v => esc(+(v / 10).toFixed(1));
+  const f = v => +v.toFixed(2);
+  const k = Math.min(280 / W, 280 / (H + B)), w = W * k, h = H * k, bh = B > 0 ? Math.max(B * k, 14) : 0;
+  const notes = [];
+  if (kind === 'sliding' && tracks) notes.push(`${esc(tracks)} ${esc(T.tracks)}`);
+  if (kind === 'sliding' && s.net) notes.push(esc(T.net));
+  const ml = 40, mb = 36 + (notes.length ? 12 : 0), vbW = Math.max(ml + w + 14, 150), x0 = ml + (vbW - (ml + w + 14)) / 2, y0 = 12 + bh, vbH = y0 + h + mb;
+  const IK = '#000', GL = '#e3f0f6', t = Math.min(5, w / 8, h / 8), st = Math.min(3.2, t);
+  const rect = (x, y, a, b, fill, sw = 1) => `<rect x="${f(x)}" y="${f(y)}" width="${f(Math.max(a, 0))}" height="${f(Math.max(b, 0))}" fill="${fill}" stroke="${IK}" stroke-width="${sw}"/>`;
+  const line = (x1, y1, x2, y2, sw = .7, extra = '') => `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" stroke="${IK}" stroke-width="${sw}" fill="none" ${extra}/>`;
+  const text = (x, y, sz, txt, extra = '') => `<text x="${f(x)}" y="${f(y)}" font-family="Arial,Helvetica,sans-serif" font-size="${sz}" text-anchor="middle" fill="${IK}" ${extra}>${txt}</text>`;
+  const D = 'stroke-dasharray="3 2"';
+  const vee = (x, y, a, b, hingeLeft) => { const ax = hingeLeft ? x : x + a, ox = hingeLeft ? x + a : x; return line(ox, y, ax, y + b / 2, .7, D) + line(ox, y + b, ax, y + b / 2, .7, D); };
+  const tiltV = (x, y, a, b) => line(x, y, x + a / 2, y + b, .7, D) + line(x + a, y, x + a / 2, y + b, .7, D);
+  const hatch = (x, y, a, b) => `<rect x="${f(x)}" y="${f(y)}" width="${f(a)}" height="${f(b)}" fill="url(#${id}h)" stroke="${IK}" stroke-width=".6"/>`;
+  const handle = (x, y, b) => rect(x - .8, y - Math.min(8, b / 4), 1.6, Math.min(16, b / 2), IK, .3);
+  const ix = x0 + t, iy = y0 + t, iw = w - 2 * t;
+  let ih = h - 2 * t, body = '';
+  if (kind === 'sliding' || kind === 'shutter') {
+    const tb = Math.min(7, h / 8); ih = h - t - tb;
+    const ov = Math.min(6, iw / (n * 4)), sw = (iw + (n - 1) * ov) / n, sx = i => ix + i * (sw - ov);
+    const slats = (x, y, a, b) => rect(x + st, y + st, a - 2 * st, b - 2 * st, '#fff', .4) + Array.from({ length: Math.max(0, Math.floor((b - 2 * st) / 3.5)) }, (_, j) => line(x + st, y + st + (j + 1) * 3.5, x + a - st, y + st + (j + 1) * 3.5, .3)).join('');
+    const sash = i => {
+      const x = sx(i), nt = s.net && kind === 'sliding' && i === n - 1;
+      const g = kind === 'shutter' ? slats(x, iy, sw, ih) : nt ? hatch(x + st, iy + st, sw - 2 * st, ih - 2 * st) : rect(x + st, iy + st, sw - 2 * st, ih - 2 * st, GL, .5);
+      let o = rect(x, iy, sw, ih, '#fff', 1.1) + g;
+      const mov = n === 2 ? i === 1 : n >= 3 && i >= 1 && i <= n - 2;
+      if (mov) {
+        const left = n === 2 ? true : i < n / 2, al = Math.min(sw * .5, 30), ay = iy + ih * .3, cx = x + sw / 2, d = left ? -1 : 1;
+        o += `<g stroke="#fff" stroke-width="3" paint-order="stroke">${line(cx - d * al / 2, ay, cx + d * al / 2, ay, 1)}</g>` + line(cx - d * al / 2, ay, cx + d * al / 2, ay, 1) + `<path d="M${f(cx + d * al / 2)} ${f(ay)}l${-d * 4} -2.5v5Z" fill="${IK}"/>`;
+        o += handle(n === 2 ? x + st / 2 : left ? x + sw - st / 2 : x + st / 2, iy + ih / 2, ih);
+      }
+      return o;
+    };
+    const idx = [...Array(n).keys()];
+    body = idx.filter(i => i % 2 === 0).map(sash).join('') + idx.filter(i => i % 2).map(sash).join('');
+    if (s.meeting && n >= 2) body += rect(ix + Math.floor(n / 2) * (sw - ov) + ov / 2 - 1.3, iy, 2.6, ih, IK, .3);
+    const m = Math.min(5, Math.max(1, Math.ceil(tracks) || 2));
+    body += Array.from({ length: m }, (_, j) => line(ix, y0 + h - tb + (j + 1) * tb / (m + 1), ix + iw, y0 + h - tb + (j + 1) * tb / (m + 1), .5)).join('');
+  } else if (kind === 'casement' || kind === 'tilt') {
+    const sw = iw / n, fb = Math.min(Math.max(num(s.fixedBottom, 0), 0), H * .7) * k, sh = ih - fb;
+    if (fb > 0) body += rect(ix, iy + sh, iw, fb, '#fff', 1.1) + rect(ix + st, iy + sh + st, iw - 2 * st, fb - 2 * st, GL, .5);
+    for (let i = 0; i < n; i++) {
+      const x = ix + i * sw, hl = n === 1 ? true : i < n / 2;
+      body += rect(x, iy, sw, sh, '#fff', 1.1) + rect(x + st, iy + st, sw - 2 * st, sh - 2 * st, GL, .5);
+      body += vee(x + st, iy + st, sw - 2 * st, sh - 2 * st, hl) + (kind === 'tilt' ? tiltV(x + st, iy + st, sw - 2 * st, sh - 2 * st) : '') + handle(hl ? x + sw - st / 2 : x + st / 2, iy + sh / 2, sh);
+    }
+  } else if (kind === 'door') {
+    const lv = Math.min(2, n), sw = iw / lv, tb = Math.min(3, t);
+    ih = h - t - tb;
+    for (let i = 0; i < lv; i++) {
+      const x = ix + i * sw, hl = lv === 1 ? true : i === 0;
+      body += rect(x, iy, sw, ih, '#fff', 1.1) + rect(x + st, iy + st, sw - 2 * st, ih - 2 * st, GL, .5) + vee(x + st, iy + st, sw - 2 * st, ih - 2 * st, hl) + handle(hl ? x + sw - st / 2 : x + st / 2, iy + ih * .55, ih);
+    }
+    body += rect(ix, y0 + h - tb, iw, tb, IK, .3);
+  } else if (kind === 'shower') {
+    const pw = 2.5, gw = (iw - 2 * pw) / n; ih = h - t;
+    for (let i = 0; i < n; i++) body += rect(ix + pw + i * gw, iy, gw, ih, GL, .8);
+    body += rect(ix, iy, pw, ih, '#bbb', .6) + rect(ix + iw - pw, iy, pw, ih, '#bbb', .6) + handle(ix + pw + gw * Math.ceil(n / 2) - 3, iy + ih / 2, ih);
+  } else { // fixed
+    const gw = iw / n;
+    for (let i = 0; i < n; i++) body += rect(ix + i * gw, iy, gw, ih, GL, .6) + (gw > 36 ? text(ix + (i + .5) * gw, iy + ih / 2 + 3, 9, esc(T.fixed)) : '');
+  }
+  const frame = kind === 'shower' ? line(x0, y0, x0 + w, y0, 1.2) : `<rect x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}" fill="#fff" stroke="${IK}" stroke-width="1.6"/>`;
+  const box = bh ? rect(x0, y0 - bh, w, bh, '#f0f0f0', 1.4) + Array.from({ length: Math.floor(bh / 3.5) }, (_, j) => line(x0 + 1.5, y0 - bh + (j + 1) * 3.5, x0 + w - 1.5, y0 - bh + (j + 1) * 3.5, .3)).join('') + text(x0 + w / 2, y0 - bh / 2 + 2.6, Math.min(8, bh - 4), `${esc(T.box)} ${cm(B)}`, 'paint-order="stroke" stroke="#f0f0f0" stroke-width="2"') : '';
+  const tk = (x, y) => line(x - 2.5, y + 2.5, x + 2.5, y - 2.5, 1);
+  const yb = y0 + h + 12, xl = x0 - 12, ytop = y0 - bh;
+  const hLab = B > 0 ? `${cm(H)} + ${cm(B)}` : cm(H);
+  const dims = line(x0, yb, x0 + w, yb, .6) + line(x0, y0 + h + 2, x0, yb + 4, .4) + line(x0 + w, y0 + h + 2, x0 + w, yb + 4, .4) + tk(x0, yb) + tk(x0 + w, yb) +
+    text(x0 + w / 2, yb + 13, 12, cm(W), 'font-weight="700" direction="ltr"') +
+    line(xl, ytop, xl, y0 + h, .6) + line(x0 - 2, ytop, xl - 4, ytop, .4) + line(x0 - 2, y0 + h, xl - 4, y0 + h, .4) + tk(xl, ytop) + tk(xl, y0 + h) +
+    text(0, 0, 12, hLab, `font-weight="700" direction="ltr" transform="translate(${f(xl - 4)} ${f((ytop + y0 + h) / 2)}) rotate(-90)"`) +
+    (notes.length ? text(x0 + w / 2, yb + 26, 9, notes.join(' · '), `direction="${lang === 'en' ? 'ltr' : 'rtl'}" unicode-bidi="embed"`) : '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(vbW)} ${f(vbH)}" role="img" aria-label="${cm(W)} × ${cm(H)}"><defs><pattern id="${id}h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fff"/><path d="M0 0V3" stroke="#000" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="#fff"/>${frame}${body}${box}${dims}</svg>`;
+}

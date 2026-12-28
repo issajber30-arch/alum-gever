@@ -77,7 +77,7 @@ Object.assign(I18N, {
 });
 Object.assign(I18N, {
 'מידות להמחשה בלבד, ביחידות שרטוט. מידות אמיתיות לפי קטלוג הספק.':['المقاسات توضيحية فقط بوحدات الرسم. المقاسات الحقيقية حسب كتالوج المورّد.','Illustrative dimensions in drawing units only. Real sizes come from the supplier catalogue.'],
-'רזולוציית רשימת החיתוך':['دقة عرض قائمة القص','Cut-list resolution'],'כנפיים':['درف','panels']
+'תצוגה בגודל אמיתי בחלל שלכם':['عرض بالحجم الحقيقي في مكانكم','True-size view in your space'],'כנפיים':['درف','panels']
 });
 Object.assign(I18N, {
 'צפייה בחלל שלכם (AR)':['شاهده في مكانك (AR)','View in your room (AR)'],'פתחו את הדף בטלפון כדי לצפות ב־AR':['افتح الصفحة على الهاتف للمشاهدة بتقنية AR','Open on a phone for AR'],'AR לא זמין במכשיר הזה':['تقنية AR غير متاحة على هذا الجهاز','AR is not available on this device']
@@ -93,3 +93,66 @@ Object.assign(I18N, {
 'מצב בעלים: שינויים נשמרים לכל הלקוחות.':['وضع صاحب العمل: التغييرات تظهر لكل الزبائن.','Owner mode: changes are saved for every client.'],'לדף הבית של הבעלים':['إلى صفحة صاحب العمل','To the owner home']
 });
 Object.assign(I18N, { 'עבודות אמיתיות שמוחמד גבר תכנן, ייצר והתקין.':['أعمال حقيقية صمّمها وصنعها وركّبها محمد جابر.','Real jobs designed, made and installed by Mohammad Jaber.'] });
+/* series & deductions, quotes, public profiles, client measuring flow */
+Object.assign(I18N, {
+'חלונות, דלתות, מקלחונים ופרגולות בתכנון, ייצור והתקנה של מוחמד גבר. בוחרים דגם וגוון, מודדים, ושולחים בקשה להצעת מחיר.':['نوافذ وأبواب وكابينات دوش وبرجولات، تصميم وتصنيع وتركيب محمد جابر. اختاروا الطراز واللون، قيسوا، وأرسلوا طلب عرض سعر.','Windows, doors, showers and pergolas designed, made and installed by Mohammad Jaber. Pick a model and colour, measure, and send a quote request.'],
+'מודדים ושולחים בקשה':['قيسوا وأرسلوا طلبًا','Measure and send a request'],
+'מודדים את הפתח בסרט מדידה או מתמונה, בוחרים דגם ושולחים לנו בוואטסאפ. מוחמד חוזר עם הצעת מחיר מסודרת.':['قيسوا الفتحة بالمتر أو من صورة، اختاروا الطراز وأرسلوا لنا عبر واتساب. يعود إليكم محمد بعرض سعر مرتب.','Measure the opening with a tape or from a photo, pick a model and send it to us on WhatsApp. Mohammad replies with a proper quote.'],
+'שליחת בקשה':['إرسال طلب','Send a request'],'שולחים בקשה':['ترسلون طلبًا','Send a request'],'ומקבלים הצעת מחיר מסודרת':['وتحصلون على عرض سعر مرتب','and get a proper quote'],
+'שמירת המידה ובחירת דגם':['حفظ المقاس واختيار طراز','Save the size and pick a model'],
+'המידה נשמרה. פתחו דגם כדי לראות שרטוט במידה שלכם.':['تم حفظ المقاس. افتحوا طرازًا لرؤية رسم بمقاسكم.','Size saved. Open a model to see a drawing in your size.'],
+'שרטוט טכני במידה שמדדתם':['رسم فني بالمقاس الذي قستموه','Technical drawing in your measured size'],'שרטוט טכני, מידה לדוגמה':['رسم فني، مقاس للمثال','Technical drawing, example size'],
+'סדרה':['سلسلة','Series'],'הסדרות שלי':['سلاسلي','My series'],'לא מאומת':['غير مُتحقَّق','Not verified'],'מאומת':['مُتحقَّق','Verified'],'דוגמאות':['أمثلة','Samples'],
+'להוסיף סדרה עם ההורדות שלך':['إضافة سلسلة بخصوماتك','Add a series with your deductions'],
+'הצעת מחיר חדשה':['عرض سعر جديد','New quote'],'סדרות והורדות':['السلاسل والخصومات','Series & deductions'],'הצעות מחיר':['عروض الأسعار','Quotes'],'הצעות':['عروض','Quotes'],'סדרות':['سلاسل','Series'],
+'לא נחתך':['لا يُقص','not cut'],'מידת בסיס':['المقاس الأساسي','Base size'],'חישוב':['الحساب','Calculate'],'הורדה (מ״מ)':['الخصم (مم)','Deduction (mm)'],
+'הפרופילים וההורדות שלך לכל סדרה. משמש את רשימת החיתוך ואת הצעות המחיר. רק הפרופילים שסימנת כציבוריים מוצגים ללקוחות.':['بروفيلاتك وخصوماتك لكل سلسلة. تُستخدم في قائمة القص وعروض الأسعار. تظهر للزبائن فقط البروفيلات التي حددتها كعامة.','Your profiles and deductions for each series. Used by the cut list and quotes. Clients only see the profiles you mark as public.'],
+'סדרה חדשה':['سلسلة جديدة','New series'],'מסילות':['مسارات','tracks'],'פרופילים':['البروفيلات','Profiles'],'חלקים':['قطع','parts'],'עוד אין סדרות':['لا توجد سلاسل بعد','No series yet'],
+'הוסף סדרה, למשל 7000 או 1700, עם הפרופילים וההורדות שלך.':['أضف سلسلة، مثل 7000 أو 1700، مع بروفيلاتك وخصوماتك.','Add a series, for example 7000 or 1700, with your profiles and deductions.'],
+'כל הסדרות':['كل السلاسل','All series'],'שמירת הסדרה':['حفظ السلسلة','Save series'],
+'הוכנסו שורות מתבנית לדוגמה. אלה לא המספרים שלך: החלף כל הורדה במספר מהקטלוג של הספק לפני עבודה.':['أُضيفت صفوف من قالب مثال. هذه ليست أرقامك: استبدل كل خصم برقم من كتالوج المورّد قبل العمل.','Rows were filled from a sample template. These are not your numbers: replace every deduction with the supplier catalogue number before working.'],
+'פרטי הסדרה':['تفاصيل السلسلة','Series details'],'שם הסדרה':['اسم السلسلة','Series name'],'ספק':['المورّد','Supplier'],'סוג':['النوع','Type'],'מספר כנפיים אפשרי':['عدد الدرف الممكن','Allowed panel counts'],
+'להתחיל מתבנית':['البدء من قالب','Start from a template'],'ממלא שורות לדוגמה מאותו סוג. להחליף במספרים שלך.':['يملأ صفوف مثال من نفس النوع. استبدلها بأرقامك.','Fills sample rows of the same type. Replace them with your numbers.'],
+'מק״ט, שם ואורך מוט. תמונת חתך וסימון "ציבורי" מציגים את הפרופיל בקטלוג ובהצעות המחיר.':['الرمز والاسم وطول القضيب. صورة المقطع وعلامة "عام" تُظهر البروفيل في الكتالوج وعروض الأسعار.','Code, name and bar length. A section photo and "public" show the profile in the catalogue and in quotes.'],
+'תמונת חתך':['صورة المقطع','Section photo'],'אורך מוט (מ׳)':['طول القضيب (م)','Bar length (m)'],'ציבורי':['عام','Public'],'עוד אין פרופילים בסדרה.':['لا توجد بروفيلات في السلسلة بعد.','No profiles in this series yet.'],
+'חלקים והורדות':['القطع والخصومات','Parts and deductions'],'פתח לבדיקה':['فتحة للتجربة','Test opening'],'איך כותבים הורדה?':['كيف أكتب الخصم؟','How do I write a deduction?'],
+'מידה פחות הורדה: אורך = מידה − הורדה. למשל משקוף: W − 10.':['المقاس ناقص الخصم: الطول = المقاس − الخصم. مثلًا الإطار: W − 10.','Size minus deduction: length = size − deduction. For example a frame: W − 10.'],
+'מורידים ואז מחלקים: אורך = (מידה − הורדה) ÷ מספר כנפיים.':['نخصم ثم نقسم: الطول = (المقاس − الخصم) ÷ عدد الدرف.','Deduct then divide: length = (size − deduction) ÷ panels.'],
+'מחלקים ואז מורידים: אורך = מידה ÷ מספר כנפיים − הורדה.':['نقسم ثم نخصم: الطول = المقاس ÷ عدد الدرف − الخصم.','Divide then deduct: length = size ÷ panels − deduction.'],
+'הורדה שלילית מוסיפה למידה. W ו־H הם מידות הפתח כפי שנמדדו.':['الخصم السالب يضيف إلى المقاس. W و H هما مقاسا الفتحة كما قيسا.','A negative deduction adds to the size. W and H are the opening as measured.'],
+'מידה פחות הורדה':['المقاس ناقص الخصم','Size minus deduction'],'מורידים ואז מחלקים לכנפיים':['نخصم ثم نقسم على الدرف','Deduct, then divide by panels'],'מחלקים לכנפיים ואז מורידים':['نقسم على الدرف ثم نخصم','Divide by panels, then deduct'],
+'שם החלק':['اسم القطعة','Part name'],'יחידות':['قطع','Pieces'],'אין שורות זכוכית.':['لا توجد صفوف زجاج.','No glass rows.'],'פריט':['بند','Item'],'לכל':['لكل','Per'],'יחידה':['وحدة','unit'],'יחידת מידה':['وحدة القياس','Unit'],'אין פרזול.':['لا توجد إكسسوارات.','No hardware.'],
+'רוחב זכוכית':['عرض الزجاج','Glass width'],'גובה זכוכית':['ارتفاع الزجاج','Glass height'],
+'נבדק על יחידה אמיתית':['تم فحصها على وحدة حقيقية','Checked on a real unit'],'כל עוד לא סומן, רשימת החיתוך תציג אזהרה.':['طالما لم يُحدَّد، ستعرض قائمة القص تحذيرًا.','Until this is ticked, the cut list shows a warning.'],'מחיקת הסדרה':['حذف السلسلة','Delete series'],
+'חסר שם לסדרה.':['اسم السلسلة ناقص.','The series needs a name.'],'יש לבחור לפחות מספר כנפיים אחד.':['اختر عدد درف واحدًا على الأقل.','Pick at least one panel count.'],
+'לכל פרופיל צריך מק״ט (אותיות לועזיות, ספרות, נקודה, מקף) ושם.':['كل بروفيل يحتاج رمزًا (أحرف لاتينية، أرقام، نقطة، شرطة) واسمًا.','Every profile needs a code (Latin letters, digits, dot, dash) and a name.'],
+'יש מק״ט כפול בפרופילים.':['يوجد رمز مكرر في البروفيلات.','Two profiles have the same code.'],'אורך מוט בין 1 ל־7.5 מ׳.':['طول القضيب بين 1 و 7.5 م.','Bar length must be 1 to 7.5 m.'],
+'לכל חלק צריך שם והורדה בין −1000 ל־1000 מ״מ.':['كل قطعة تحتاج اسمًا وخصمًا بين −1000 و 1000 مم.','Every part needs a name and a deduction from −1000 to 1000 mm.'],
+'לכל שורת זכוכית צריך שם והורדות תקינות.':['كل صف زجاج يحتاج اسمًا وخصومات صحيحة.','Every glass row needs a name and valid deductions.'],'לכל פריט פרזול צריך שם וכמות.':['كل بند إكسسوار يحتاج اسمًا وكمية.','Every hardware row needs a name and a quantity.'],
+'יש שינויים שלא נשמרו. לצאת בלי לשמור?':['توجد تغييرات غير محفوظة. الخروج بدون حفظ؟','You have unsaved changes. Leave without saving?'],
+'כתב כמויות ללקוח עם שרטוט לכל פריט. נשלח כ־PDF בוואטסאפ.':['جدول كميات للزبون مع رسم لكل بند. يُرسل PDF عبر واتساب.','A bill of quantities for the client with a drawing per item, sent as a PDF on WhatsApp.'],
+'הצעה חדשה':['عرض جديد','New quote'],'ללא שם לקוח':['بدون اسم زبون','No client name'],'פריטים':['بنود','items'],'עוד אין הצעות מחיר':['لا توجد عروض أسعار بعد','No quotes yet'],
+'צור הצעה חדשה, הוסף פריטים במידות, ושלח ללקוח PDF.':['أنشئ عرضًا جديدًا، أضف بنودًا بالمقاسات، وأرسل للزبون PDF.','Create a quote, add items with sizes, and send the client a PDF.'],
+'שכפול':['نسخ','Duplicate'],'מס׳ פרט':['رقم البند','Item no.'],'מיקום':['الموقع','Location'],'סדרה שלך: נכנסת לרשימת החיתוך':['سلسلتك: تدخل في قائمة القص','Your series: included in the cut list'],
+'קבוע תחתון':['ثابت سفلي','Fixed bottom'],'ארגז תריס (תוספת לגובה)':['علبة الأباجور (إضافة للارتفاع)','Shutter box (added to height)'],'בלי':['بدون','None'],'רשת':['شبك','Net'],'נושק':['تلاقي','Interlock'],'מנוע':['موتور','Motor'],
+'או לכתוב סוג אחר':['أو اكتب نوعًا آخر','or type another'],'תריס':['أباجور','Shutter'],'ארגז סמוי':['علبة مخفية','Hidden box'],'תאור':['الوصف','Description'],'לכתוב מחדש מהאפשרויות':['إعادة الكتابة من الخيارات','Rewrite from the options'],
+'מחיר ליחידה':['سعر الوحدة','Unit price'],'סה״כ שורה':['مجموع البند','Line total'],'תריס הזזה':['أباجور سحّاب','Sliding shutter'],'כללי':['عام','General'],'כל ההצעות':['كل العروض','All quotes'],'לא נשמרה':['غير محفوظ','Not saved'],
+'תצוגה מקדימה':['معاينة','Preview'],'כותרת ולקוח':['العنوان والزبون','Heading and client'],'שפת המסמך':['لغة المستند','Document language'],'כותרת':['العنوان','Title'],'כותרת משנה':['عنوان فرعي','Subtitle'],'שם הלקוח':['اسم الزبون','Client name'],'כתובת':['العنوان','Address'],
+'שורת צבע':['سطر اللون','Colour line'],'הערה מעל הטבלה':['ملاحظة فوق الجدول','Note above the table'],'הוספת פריט':['إضافة بند','Add item'],'מחירים והערות':['الأسعار والملاحظات','Prices and notes'],'להציג מחירים במסמך':['إظهار الأسعار في المستند','Show prices in the document'],
+'הערות בסוף המסמך (שורה לכל הערה)':['ملاحظات في نهاية المستند (سطر لكل ملاحظة)','Notes at the end (one per line)'],'רשימת חיתוך להצעה':['قائمة القص للعرض','Cut list for this quote'],
+'רק לך. לא נכנס ל־PDF. מחשב כל שורה שיש לה סדרה שלך.':['لك فقط. لا تدخل في الـPDF. تحسب كل بند له سلسلة من سلاسلك.','Only for you, never in the PDF. Calculates every line that uses one of your series.'],
+'חסר רוחב או גובה (עד 2000 ס״מ).':['العرض أو الارتفاع ناقص (حتى 2000 سم).','Width or height missing (up to 2000 cm).'],'כמות בין 1 ל־999.':['الكمية بين 1 و 999.','Quantity 1 to 999.'],'מחיר לא תקין.':['السعر غير صحيح.','Invalid price.'],
+'מע״מ בין 0 ל־50.':['الضريبة بين 0 و 50.','VAT must be 0 to 50.'],'עד 20 הערות, עד 300 תווים כל אחת.':['حتى 20 ملاحظة، حتى 300 حرف لكل واحدة.','Up to 20 notes, 300 characters each.'],
+'יצירת PDF עוד לא זמינה.':['إنشاء PDF غير متاح بعد.','PDF is not available yet.'],'מכין PDF…':['يجهّز PDF…','Making the PDF…'],'לא הצלחנו ליצור PDF. נסה שוב.':['لم ننجح في إنشاء PDF. حاول مرة أخرى.','Could not make the PDF. Try again.'],
+'אין שורות עם סדרה שלך. בחר בשדה "הסדרה שלי" אחת מהסדרות ששמרת.':['لا توجد بنود بسلسلة من سلاسلك. اختر في حقل "سلسلتي" واحدة من سلاسلك المحفوظة.','No line uses one of your series. Pick a saved series in the "My series" field.'],
+'הסדרה שלי':['سلسلتي','My series'],'אחר / טקסט חופשי':['أخرى / نص حر','Other / free text'],'סדרה (במסמך)':['السلسلة (في المستند)','Series (in the document)'],
+'פרט':['بند','Item'],'מוט':['قضيب','Bar'],'להחליף את החלקים, הזכוכית והפרזול בשורות מהתבנית?':['استبدال القطع والزجاج والإكسسوارات بصفوف القالب؟','Replace the parts, glass and hardware with the template rows?'],
+'למחוק את הסדרה לצמיתות? הצעות מחיר קיימות לא יימחקו.':['حذف السلسلة نهائيًا؟ عروض الأسعار الموجودة لن تُحذف.','Delete this series for good? Existing quotes stay.'],'נמחק':['تم الحذف','Deleted'],
+'בהצעה צריך לפחות פריט אחד.':['العرض يحتاج بندًا واحدًا على الأقل.','A quote needs at least one item.'],'למחוק את הפריט?':['حذف البند؟','Delete this item?'],
+'תצוגה מקדימה עוד לא זמינה.':['المعاينة غير متاحة بعد.','Preview is not available yet.'],'לא הצלחנו להכין תצוגה מקדימה.':['لم ننجح في تجهيز المعاينة.','Could not make the preview.'],'פותח שליחה…':['يفتح الإرسال…','Opening share…'],'השליחה לא הושלמה.':['لم يكتمل الإرسال.','Sending did not finish.'],'מעלה…':['جارٍ الرفع…','Uploading…'],
+'הפרופילים שאנחנו עובדים איתם':['البروفيلات التي نعمل بها','The profiles we work with'],
+'הזזה':['سحّاب','Sliding'],'ציר':['مفصلي','Casement'],'קבוע':['ثابت','Fixed'],'דלת':['باب','Door'],'דריי-קיפ':['قلّاب (دريكيب)','Tilt & turn'],'מקלחון':['دوش','Shower'],'מיוחד':['خاص','Special'],
+'טיוטה':['مسودة','Draft'],'נשלח':['أُرسل','Sent'],'אושר':['تمت الموافقة','Approved'],
+'פריט מיוחד: בלי שרטוט ובלי מידות.':['بند خاص: بدون رسم وبدون مقاسات.','Special item: no drawing and no sizes.'],'הכנס רוחב וגובה כדי לראות שרטוט.':['أدخل العرض والارتفاع لرؤية الرسم.','Enter width and height to see the drawing.'],'השרטוט עוד לא זמין.':['الرسم غير متاح بعد.','Drawing not available yet.']
+});
+Object.assign(I18N, { 'הסדרה של העבודה הזאת נמחקה.':['السلسلة الخاصة بهذا العمل حُذفت.','The series of this job was deleted.'] });

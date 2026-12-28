@@ -34,3 +34,13 @@ for(const bad of [{barLen:NaN,kerf:4,trim:20},{barLen:100,kerf:-2,trim:0},{barLe
 assert(!E.calc({systemId:'sliding',w:2000,h:1800,qty:0,panels:2}).ok);assert(!E.calc({systemId:'sliding',w:2000,h:1800,qty:-1,panels:2}).ok);assert(!E.calc({systemId:'fixed',w:1e200,h:1e200,qty:1,panels:1}).ok);
 for(const c of E.calc({systemId:'sliding',w:2001,h:1803,qty:1,panels:3}).cuts)assert(Number.isInteger(c.len));
 console.log(E.price(a,E.optimize(a.cuts,{barLen:6000,kerf:4,trim:20}),{barPrice:100,glassPerM2:200,vatPct:18}));console.log('PASS',AG_CATALOG.colors.length)
+// calcSeries (site/SERIES.md)
+{const S={name:'t',kind:'sliding',tracks:2,panels:[2,3],verified:true,parts:[{name:'עליון',code:'7001',base:'W',mode:'sub',ded:10,per:'1',angle:'45'},{name:'כנף',code:'',base:'W',mode:'subdiv',ded:100,per:'2n',angle:'90'},{name:'מגן',base:'H',mode:'divsub',ded:5,per:'n-1',angle:'90'}],glass:[{name:'ז',w:{base:'W',mode:'subdiv',ded:120},h:{base:'H',mode:'sub',ded:140},per:'n'}],hardware:[{name:'גלגל',qty:2,per:'n',unit:'pcs'}],notes:''};
+ const q=E.calcSeries(S,{w:2000,h:1800,panels:3,qty:2});assert(q.ok&&!q.warnings.length);
+ assert.deepEqual(q.cuts.map(c=>[c.profile,c.len,c.qty,c.angle]),[['7001',1990,2,'45/45'],['כנף',633,12,'90/90'],['מגן',595,4,'90/90']]);
+ assert.deepEqual([q.glass[0].w,q.glass[0].h,q.glass[0].qty],[626,1660,6]);assert.equal(q.hardware[0].qty,12);
+ assert(E.optimize(q.cuts,{barLen:6000,kerf:4,trim:20}).length==3);
+ assert(!E.calcSeries(S,{w:2000,h:1800,panels:4,qty:1}).ok);assert(!E.calcSeries(S,{w:2000,h:1800,panels:2,qty:0}).ok);assert(!E.calcSeries(S,{w:5,h:1800,panels:2,qty:1}).ok);
+ assert(E.calcSeries({...S,verified:false},{w:2000,h:1800,panels:2,qty:1}).warnings.length==1);
+ assert(!E.calcSeries(null,{}).ok&&!E.calcSeries({...S,parts:[]},{w:2000,h:1800,panels:2,qty:1}).ok&&!E.calcSeries({...S,parts:[{...S.parts[0],ded:NaN}]},{w:2000,h:1800,panels:2,qty:1}).ok);
+ assert(!E.calcSeries({...S,parts:[{...S.parts[0],ded:-19000}]},{w:2000,h:1800,panels:2,qty:1}).ok);}

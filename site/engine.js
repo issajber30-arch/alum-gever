@@ -92,16 +92,85 @@
     return out;
   }
 
+
+  /* Owner's own series (site/SERIES.md): every row of the series becomes one cut / glass / hardware line. */
+  const S_KINDS = ['sliding', 'casement', 'fixed', 'door', 'tilt', 'shower'], S_PER = ['1', '2', '3', '4', 'n', '2n', 'n-1'], S_MODE = ['sub', 'subdiv', 'divsub'];
+  function calcSeries(series, o) {
+    const errors = [], warnings = [];
+    const out = { ok: false, errors, warnings, cuts: [], glass: [], hardware: [], panels: [], outer: { w: 0, h: 0 }, area: 0 };
+    const fail = m => { errors.push(m); return out; };
+    const isO = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const A = (v, max) => (Array.isArray(v) && v.length <= max ? v : null);
+    if (!isO(series) || !isO(o)) return fail('סדרה לא תקינה');
+    const parts = A(series.parts, 40), glass = A(series.glass === undefined ? [] : series.glass, 10), hw = A(series.hardware === undefined ? [] : series.hardware, 20);
+    const allowed = Array.isArray(series.panels) ? series.panels : null;
+    if (!parts || !parts.length || !glass || !hw || !allowed || allowed.length > 8 || S_KINDS.indexOf(series.kind) < 0) return fail('סדרה לא תקינה');
+    const w = +o.w, h = +o.h, n = +o.panels, qty = +o.qty;
+    if (typeof o.w === 'boolean' || typeof o.h === 'boolean' || !(w >= 1 && w <= 20000) || !(h >= 1 && h <= 20000)) return fail('המידה חייבת להיות בין 1 ל־20000 מ״מ');
+    if (!Number.isInteger(qty) || qty < 1 || qty > 999) return fail('הכמות חייבת להיות מספר שלם בין 1 ל־999');
+    if (!Number.isInteger(n) || allowed.indexOf(n) < 0) return fail('מספר הכנפיים לא מתאים לסדרה');
+    const base = { W: w, H: h };
+    const cnt = per => ({ '1': 1, '2': 2, '3': 3, '4': 4, n, '2n': 2 * n, 'n-1': n - 1 })[per];
+    // length of one row in mm (exact formula, floored by the caller); null = bad row
+    const len = (row, who) => {
+      const b = row && base[row.base], d = row && row.ded;
+      if (b === undefined || S_MODE.indexOf(row.mode) < 0 || typeof d !== 'number' || !(d >= -1000 && d <= 1000)) { errors.push('שורה לא תקינה: ' + who); return null; }
+      const L = row.mode === 'sub' ? b - d : row.mode === 'subdiv' ? (b - d) / n : b / n - d;
+      // under 1 mm would floor to a zero-length piece
+      if (!(L >= 1 && L <= 20000)) { errors.push('אורך לא תקין (' + (Number.isFinite(L) ? Math.floor(L) : 'NaN') + ') בשורה: ' + who); return null; }
+      return Math.floor(L + 1e-9);
+    };
+    const nm = (x, i, what) => (isO(x) && typeof x.name === 'string' && x.name ? x.name : (errors.push(what + ' ' + (i + 1) + ': שם חסר'), ''));
+    const profs = Array.isArray(series.profiles) ? series.profiles.filter(isO) : [];
+    parts.forEach((x, i) => {
+      const he = nm(x, i, 'פרופיל');
+      if (!isO(x) || !he) return;
+      const c = cnt(x.per);
+      if (c === undefined || (x.angle !== '45' && x.angle !== '90')) { errors.push('שורה לא תקינה: ' + he); return; }
+      if (c < 1) return;
+      const L = len(x, he);
+      if (L === null) return;
+      const profile = (typeof x.code === 'string' && x.code) || he;
+      const cut = { id: profile + '-p' + i + '-' + out.cuts.length, profile, he, len: L, qty: c * qty, angle: x.angle + '/' + x.angle, pos: 'p' + i };
+      const pf = x.code && profs.find(q => q.code === x.code);
+      if (pf) { cut.profileName = pf.name; if (pf.barLen >= 1000 && pf.barLen <= 7500) cut.barLen = pf.barLen; }
+      out.cuts.push(cut);
+    });
+    glass.forEach((x, i) => {
+      const he = nm(x, i, 'זכוכית');
+      if (!isO(x) || !he) return;
+      const c = cnt(x.per);
+      if (c === undefined) { errors.push('שורה לא תקינה: ' + he); return; }
+      if (c < 1) return;
+      const gw = len(x.w, he), gh = len(x.h, he);
+      if (gw === null || gh === null) return;
+      out.glass.push({ he, w: gw, h: gh, qty: c * qty, area: gw * gh / 1e6 * c * qty });
+    });
+    hw.forEach((x, i) => {
+      const he = nm(x, i, 'פריט');
+      if (!isO(x) || !he) return;
+      if ((x.per !== '1' && x.per !== 'n') || (x.unit !== 'pcs' && x.unit !== 'm') || !(typeof x.qty === 'number' && x.qty >= 0 && x.qty <= 1e5)) { errors.push('שורה לא תקינה: ' + he); return; }
+      const c = x.qty * (x.per === 'n' ? n : 1) * qty;
+      out.hardware.push({ he, qty: x.unit === 'm' ? r(c * 10) / 10 : c, unit: x.unit === 'm' ? 'מ׳' : 'יח׳' });
+    });
+    if (errors.length) { out.cuts = []; out.glass = []; out.hardware = []; return out; }
+    if (series.verified !== true) warnings.push('סדרה לא מאומתת: יש לחתוך יחידה אחת ולבדוק לפני עבודה מלאה.');
+    out.outer = { w, h }; out.area = w * h * qty / 1e6; out.ok = true;
+    return out;
+  }
+
   /* First-fit decreasing and best-fit decreasing; keeps whichever needs fewer bars. */
   function optimize(cuts, o) {
     // trim = what is cut off each bar end, its own saw cut included; then every piece costs one saw cut
-    const L = +o.barLen, kerf = +o.kerf || 0, trim = +o.trim || 0, bad = !(L > 0 && kerf >= 0 && trim >= 0 && L - 2 * trim > 0), room = bad ? 0 : L - 2 * trim, groups = {};
+    const kerf = +o.kerf || 0, trim = +o.trim || 0, groups = {};
     const kf = x => kerf * (x.angle === '45/45' ? Math.SQRT2 : 1); // a 45° saw cut removes kerf*sqrt2 along the bar
     for (const c of cuts) {
       const g = groups[c.profile] || (groups[c.profile] = { he: c.profile === 'wall' ? 'קיר' : c.he.split(' ')[0], list: [] });
+      if (c.barLen > 0 && !g.barLen) g.barLen = c.barLen; // per-profile stock length (series profiles); o.barLen is the default
       for (let i = 0; i < c.qty; i++) g.list.push({ id: c.id, len: c.len, angle: c.angle });
     }
     return Object.keys(groups).map(profile => {
+      const L = groups[profile].barLen || +o.barLen, bad = !(L > 0 && kerf >= 0 && trim >= 0 && L - 2 * trim > 0), room = bad ? 0 : L - 2 * trim;
       const list = groups[profile].list.sort((a, b) => b.len - a.len);
       const unplaced = list.filter(x => bad || x.len + kf(x) > room), fit = bad ? [] : list.filter(x => x.len + kf(x) <= room);
       const pack = best => {
@@ -215,5 +284,5 @@
     const q = project(o, F * 1.15); if (q) add(q, 1);
     return { ok: true, w: r(m.w), h: r(m.h), errMm: Math.max(5, Math.ceil(2 * Math.sqrt(e2))), errors: [] };
   }
-  root.AGEngine = { calc, optimize, price, unplaced, measurePhoto };
+  root.AGEngine = { calc, calcSeries, optimize, price, unplaced, measurePhoto };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -55,13 +55,17 @@ function createApp({ db, twilio, s3 }) {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(headers);
-  app.use(express.json({ limit: '32kb' }));
+  const small = express.json({ limit: '32kb' });
+  app.use((req, res, next) => (/^\/api\/owner\/(series|quotes)(\/|$)/.test(req.path) ? next() : small(req, res, next))); // those routes parse 256 KB after the owner check
 
   app.get('/health', (req, res) => res.json({ ok: true }));
 
   app.get('/api/catalog', wrap(async (req, res) => {
     const { rows } = await db.q('SELECT * FROM items WHERE published=true ORDER BY sort, id');
-    res.set('cache-control', 'public, max-age=60').json({ items: rows.map(itemOut), params: await paramsWithOverrides(db) });
+    const profiles = [];
+    for (const s of (await db.q('SELECT data FROM series ORDER BY updated_at, id')).rows) // public profiles only: never parts, deductions, glass or hardware
+      for (const p of s.data.profiles || []) if (p.public === true) profiles.push({ series: s.data.name, supplier: s.data.supplier, code: p.code, name: p.name, img: p.img });
+    res.set('cache-control', 'public, max-age=60').json({ items: rows.map(itemOut), params: await paramsWithOverrides(db), profiles });
   }));
   app.get('/api/gallery', wrap(async (req, res) => {
     const { rows } = await db.q('SELECT id, key, w, h, caption, sort FROM gallery WHERE published=true ORDER BY sort, id');

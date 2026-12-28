@@ -17,11 +17,13 @@ const bool = (v, dflt) => (v === undefined ? dflt : typeof v === 'boolean' ? v :
 function jobIn(b) {
   if (!isObj(b) || !isObj(b.inputs) || !isObj(b.plan) || !isObj(b.quote)) bad();
   const i = b.inputs;
+  // bar settings: a bar length, or { barLen, kerf, trim } so a reopened job cuts with the same saw blade and end trim
+  const barOf = v => v == null ? null : typeof v === 'number' ? num(v, 0, 1e5) : isObj(v) ? { barLen: num(v.barLen, 100, 20000), kerf: num(v.kerf ?? 0, 0, 20), trim: num(v.trim ?? 0, 0, 500) } : bad();
   const scalar = v => (v === null || ['string', 'number', 'boolean'].includes(typeof v) ? v : bad());
   if (!isObj(i.params) || Object.values(i.params).some(v => typeof v !== 'number' || !Number.isFinite(v))) bad();
   return {
     title: str(b.title, 1, 120), client: b.client === undefined ? '' : str(b.client, 0, 120),
-    data: { inputs: { sys: str(i.sys, 1, 64), w: num(i.w, 0, 1e6), h: num(i.h, 0, 1e6), panels: num(i.panels, 0, 100), qty: num(i.qty, 0, 1e5), params: i.params, bar: scalar(i.bar ?? null), color: scalar(i.color ?? null) },
+    data: { inputs: { sys: str(i.sys, 1, 64), w: num(i.w, 0, 1e6), h: num(i.h, 0, 1e6), panels: num(i.panels, 0, 100), qty: num(i.qty, 0, 1e5), params: i.params, bar: barOf(i.bar), color: scalar(i.color ?? null) },
       plan: b.plan, quote: b.quote, notes: b.notes === undefined ? '' : str(b.notes, 0, 4000) },
   };
 }
@@ -40,6 +42,7 @@ const ITEM_COLS = ['cat', 'code', 'name', 'descr', 'dims', 'bar_len', 'price', '
 module.exports = function owner({ db, media }) {
   const r = express.Router();
   const q = db.q;
+  r.use(require('./series')({ db }));
 
   // leads
   r.get('/leads', wrap(async (req, res) => {

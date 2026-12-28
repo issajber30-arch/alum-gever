@@ -156,3 +156,11 @@ test('media: bad keys and traversal -> 404, never reach the bucket', async () =>
   await t.api.get('/media/abcdefgh-w999').expect(404); // shaped like a plain key, no such object
   assert.equal(calls, 2);
 });
+
+test('jobs keep blade width and end trim; bad bar settings rejected', async () => {
+  const inp = b => ({ sys: 's-7000', w: 2000, h: 1800, panels: 2, qty: 1, params: {}, bar: b, color: 'ral9016' });
+  const id = (await o.write('post', '/api/owner/jobs').send(job({ inputs: inp({ barLen: 6500, kerf: 3.5, trim: 15 }) })).expect(201)).body.id;
+  assert.deepEqual((await o.get('/api/owner/jobs/' + id)).body.inputs.bar, { barLen: 6500, kerf: 3.5, trim: 15 });
+  await o.write('post', '/api/owner/jobs').send(job({ inputs: inp({ barLen: 6500, kerf: 99, trim: 15 }) })).expect(400);
+  await o.write('post', '/api/owner/jobs').send(job({ inputs: inp(['x']) })).expect(400);
+});

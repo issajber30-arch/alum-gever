@@ -2,7 +2,7 @@
 const C = AG_CATALOG, E = AGEngine, $ = s => document.querySelector(s), PHONE = '0522323241', KEY = 'alum-gever-1';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const def = { lang: 'he', color: 'ral7016', cat: 'all', fam: 'pop', cq: '', unit: 'cm', ref: 'a4', refW: 21, refH: 29.7,
-  cut: { sys: 'sliding', w: 2000, h: 1800, panels: 2, qty: 1 }, params: {}, bar: { barLen: 6000, kerf: 4, trim: 20 }, prices: { vatPct: 18 }, done: {}, list: [], who: { name: '', phone: '', note: '' } };
+  cut: { sys: 'sliding', w: 2000, h: 1800, panels: 2, qty: 1 }, params: {}, bar: { barLen: 6000, kerf: 4, trim: 20 }, prices: { vatPct: 18 }, done: {}, list: [], who: { name: '', phone: '', note: '' }, tape: { w: '', h: '' } };
 let S = structuredClone(def);
 const merge = d => { if (d && typeof d === 'object') for (const k in def) if (typeof d[k] === typeof def[k]) S[k] = Array.isArray(def[k]) || typeof def[k] !== 'object' ? d[k] : { ...def[k], ...d[k] }; };
 try { merge(JSON.parse(localStorage.getItem(KEY))); } catch {}
@@ -13,7 +13,7 @@ const L = () => ({ he: 0, ar: 1, en: 2 })[S.lang] ?? 0;
 const t = s => { const i = L(); return i ? (I18N[s] || [])[i - 1] || s : s; };
 const nm = a => a[L()] || a[0];
 const color = () => C.colors.find(c => c.id === S.color) || C.colors.find(c => c.ral === '7016');
-const colorName = c => `${nm(c.name)} <bdi dir="ltr">RAL ${esc(c.ral)}</bdi>`;
+const colorName = c => `${esc(nm(c.name))} <bdi dir="ltr">RAL ${esc(c.ral)}</bdi>`;
 const ltr = s => `<bdi dir="ltr">${s}</bdi>`;
 const n1 = v => String(Math.round(v * 10) / 10);
 const cm = mm => n1(mm / 10), show = mm => S.unit === 'cm' ? cm(mm) : String(Math.round(mm));
@@ -35,17 +35,17 @@ function shell() {
   $('#search').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>${t('חיפוש דגם, צבע, פרופיל או מידה')}</span>`;
   $('#lang').innerHTML = [['he', 'עב', 'עברית'], ['ar', 'عر', 'العربية'], ['en', 'EN', 'English']].map(([k, l, full]) => `<button data-a="lang" data-v="${k}" aria-label="${full}" aria-pressed="${S.lang === k}">${l}</button>`).join('');
 }
-const dots = () => `<div class="dots" role="group" aria-label="${t('צבע')}">${[...new Set([...POP, S.color])].map(id => { const c = C.colors.find(x => x.id === id); return c ? `<button data-a="color" data-v="${id}" aria-label="RAL ${c.ral} ${esc(nm(c.name))}" aria-pressed="${id === S.color}"><i class="${c.metallic ? 'metal' : ''}" style="background-color:${c.hex}"></i></button>` : ''; }).join('')}</div>`;
+const dots = () => `<div class="dots" role="group" aria-label="${t('צבע')}">${[...new Set([...POP, S.color])].map(id => { const c = C.colors.find(x => x.id === id); return c ? `<button type="button" data-a="color" data-v="${esc(id)}" aria-label="RAL ${esc(c.ral)} ${esc(nm(c.name))}" aria-pressed="${id === S.color}"><i class="${c.metallic ? 'metal' : ''}" style="background-color:${esc(c.hex)}"></i></button>` : ''; }).join('')}</div>`;
 
 const V = {};
-V.home = () => `<section class="hero"><div class="say"><div class="mono">${monogram()}</div><h1>${t('כל סוגי עבודות האלומיניום')}</h1><p>${t('בוחרים דגם וצבע, מודדים את הפתח ומקבלים רשימת חיתוך מדויקת.')}</p>
+V.home = () => `<section class="hero"><div class="say"><div class="mono">${monogram()}</div><h1>${t('כל סוגי עבודות האלומיניום')}</h1><p>${t('בוחרים דגם וצבע, מודדים את הפתח ומקבלים רשימת חיתוך מפורטת.')}</p>
   <div class="row"><a class="btn main" href="#catalog">${t('לקטלוג')}</a><a class="btn" href="#cut">${t('חישוב חיתוך')}</a></div>${dots()}</div><div class="pic" id="rack">${rack(color().hex)}</div></section>
   <section class="steps">${[['catalog', 'בוחרים דגם', 'חלונות, דלתות, מקלחונים ופרופילים'], ['colors', 'בוחרים צבע', 'מניפת RAL מלאה עם תצוגה חיה'], ['measure', 'מודדים', 'בסרט מדידה או מתמונה באייפון'], ['cut', 'חותכים', 'אורך כל חלק וכמה חומר לקנות']].map(([id, a, b]) => `<a href="#${id}"><h2>${t(a)}</h2><small>${t(b)}</small></a>`).join('')}</section>
   <footer><b>${t('אלום גבר')}</b><a href="tel:${PHONE}">${ltr(PHONE)}</a></footer>`;
 
 const art = it => it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : draw(it.draw, color().hex);
 V.catalog = () => `<div class="wrap"><h1>${t('קטלוג')}</h1>
-  <div class="chips">${[{ id: 'all', name: null }, ...C.categories].map(c => `<button data-a="cat" data-v="${c.id}" aria-pressed="${S.cat === c.id}">${c.name ? nm(c.name) : t('הכול')}</button>`).join('')}</div><div class="row"><small>${t('צבע')}: <span id="cname">${colorName(color())}</span></small></div><div class="grid" id="items"></div></div>`;
+  <div class="chips">${[{ id: 'all', name: null }, ...C.categories].map(c => `<button data-a="cat" data-v="${esc(c.id)}" aria-pressed="${S.cat === c.id}">${c.name ? esc(nm(c.name)) : t('הכול')}</button>`).join('')}</div><div class="row"><small>${t('צבע')}: <span id="cname">${colorName(color())}</span></small></div><div class="grid" id="items"></div></div>`;
 function items() {
   const r = C.items.filter(i => S.cat === 'all' || i.cat === S.cat);
   $('#items').innerHTML = r.map(i => `<button class="item" data-a="open" data-v="${esc(i.id)}"><span class="art">${art(i)}</span><div><b>${esc(nm(i.name))}</b><small class="d">${esc(nm(i.desc))}</small> ${i.code ? `<small>${ltr(esc(i.code))}</small>` : ''}${i.verified ? '' : `<span class="tag">${t('דוגמה')}</span>`}</div></button>`).join('') || `<p>${t('לא נמצאו תוצאות')}</p>`;
@@ -60,19 +60,19 @@ function sheet(id) {
 }
 
 V.colors = () => `<div class="wrap colors"><h1>${t('צבעים')}</h1><div class="two"><div class="panel stick" id="prev"></div><div class="wrap" style="padding:0;margin:0"><input id="cq" type="search" value="${esc(S.cq)}" placeholder="${t('חיפוש לפי מספר RAL או שם')}" aria-label="${t('חיפוש לפי מספר RAL או שם')}">
-  <div class="chips">${[['pop', t('נפוצים')], ...Object.entries(Object.fromEntries(C.colors.map(c => [c.fam, nm(c.family)])))].sort((a, b) => a[0] === 'pop' ? -1 : b[0] === 'pop' ? 1 : a[0] - b[0]).map(([k, l]) => `<button data-a="fam" data-v="${k}" aria-pressed="${S.fam === k}">${l}</button>`).join('')}</div><div class="wall" id="wall"></div><small>${t('הגוון במסך הוא המחשה. יש לאשר צבע מול מניפת RAL אמיתית.')}</small></div></div></div>`;
+  <div class="chips">${[['pop', t('נפוצים')], ...Object.entries(Object.fromEntries(C.colors.map(c => [c.fam, nm(c.family)])))].sort((a, b) => a[0] === 'pop' ? -1 : b[0] === 'pop' ? 1 : a[0] - b[0]).map(([k, l]) => `<button data-a="fam" data-v="${esc(k)}" aria-pressed="${S.fam === k}">${esc(l)}</button>`).join('')}</div><div class="wall" id="wall"></div><small>${t('הגוון במסך הוא המחשה. יש לאשר צבע מול מניפת RAL אמיתית.')}</small></div></div></div>`;
 function wall() {
   const q = S.cq.trim().toLowerCase();
-  $('#wall').innerHTML = C.colors.filter(c => q ? (c.ral + ' ' + c.name.join(' ')).toLowerCase().includes(q) : S.fam === 'pop' ? c.popular : c.fam === S.fam).map(c => `<button class="sw" data-a="color" data-v="${c.id}" aria-pressed="${c.id === S.color}"><i class="${c.metallic ? 'metal' : ''}" style="background-color:${c.hex}"></i><span><b>${ltr(c.ral)}</b><br>${esc(nm(c.name))}</span></button>`).join('') || `<p>${t('לא נמצאו תוצאות')}</p>`;
+  $('#wall').innerHTML = C.colors.filter(c => q ? (c.ral + ' ' + c.name.join(' ')).toLowerCase().includes(q) : S.fam === 'pop' ? c.popular : c.fam === S.fam).map(c => `<button class="sw" data-a="color" data-v="${esc(c.id)}" aria-pressed="${c.id === S.color}"><i class="${c.metallic ? 'metal' : ''}" style="background-color:${esc(c.hex)}"></i><span><b>${ltr(esc(c.ral))}</b><br>${esc(nm(c.name))}</span></button>`).join('') || `<p>${t('לא נמצאו תוצאות')}</p>`;
   $('#prev').innerHTML = `<div class="art">${draw('sliding', color().hex)}</div><div class="art">${draw('shower-front', color().hex)}</div><div><h2>${colorName(color())}</h2><a class="link" href="#catalog">${t('לראות את הקטלוג בצבע הזה')}</a></div>`;
 }
 
 /* ---- cutting ---- */
 const sysOf = () => C.systems.find(s => s.id === S.cut.sys);
 const pv = (s, k) => { const d = s.params.find(p => p.key === k), v = (S.params[s.id] || {})[k]; return v ?? (d ? d.value : 0); };
-const field = (id, l, v, attr = '') => `<label>${l}<input id="${id}" type="number" inputmode="decimal" min="0" step="any" value="${v ?? ''}" ${attr}></label>`;
+const field = (id, l, v, attr = '') => `<label>${l}<input id="${id}" type="number" inputmode="decimal" min="0" step="any" value="${esc(v)}" ${attr}></label>`;
 V.cut = () => { const s = sysOf(); return `<div class="wrap"><h1>${t('חישוב חיתוך')}</h1><div class="two"><form class="panel stick" id="cutform">
-  <label>${t('מערכת')}<select id="sys">${C.systems.map(x => `<option value="${x.id}" ${x.id === s.id ? 'selected' : ''}>${esc(nm(x.name))}</option>`).join('')}</select></label>
+  <label>${t('מערכת')}<select id="sys">${C.systems.map(x => `<option value="${esc(x.id)}" ${x.id === s.id ? 'selected' : ''}>${esc(nm(x.name))}</option>`).join('')}</select></label>
   <div class="row" style="justify-content:space-between"><h3>${t('מידת הפתח')}</h3><div class="chips">${['cm', 'mm'].map(u => `<button type="button" data-a="unit" data-v="${u}" aria-pressed="${S.unit === u}">${t(u === 'cm' ? 'ס״מ' : 'מ״מ')}</button>`).join('')}</div></div>
   <div class="pair"><label>${t('רוחב')}<input class="big" id="cw" type="number" inputmode="decimal" step="any" value="${S.cut.w ? show(S.cut.w) : ''}"></label><label>${t('גובה')}<input class="big" id="ch" type="number" inputmode="decimal" step="any" value="${S.cut.h ? show(S.cut.h) : ''}"></label></div>
   <a class="btn" href="#measure">${t('מדידה מתמונה')}</a>
@@ -91,29 +91,29 @@ function cutOut() {
   const { s, r, plan } = compute(), out = $('#out');
   if (!r.ok) { out.innerHTML = `<p class="err" role="alert">${r.errors.map(he1).join('<br>')}</p>`; $('#costout').innerHTML = ''; return; }
   if (S.done.sig !== sig()) S.done = { sig: sig(), ids: [] };
-  const bars = plan.reduce((a, g) => a + g.bars.length, 0), need = r.cuts.reduce((a, c) => a + c.len * c.qty, 0), pcs = r.cuts.reduce((a, c) => a + c.qty, 0), bad = plan.flatMap(g => g.unplaced);
+  const bars = plan.reduce((a, g) => a + g.bars.length, 0), need = r.cuts.reduce((a, c) => a + c.len * c.qty, 0), pcs = r.cuts.reduce((a, c) => a + c.qty, 0), bad = E.unplaced(plan);
   const frameT = pv(s, 'frame') || pv(s, 'wall'), m = v => ltr(n1(v / 1000));
-  out.innerHTML = `${bad.length ? `<p class="err" role="alert">${t('יש חלקים ארוכים מהמוט. צריך מוט ארוך יותר.')} ${ltr(bad.map(b => show(b.len)).join(', '))} ${U()}</p>` : ''}
+  out.innerHTML = `${bad.length ? `<p class="err" role="alert">${t('יש חלקים ארוכים מהמוט. צריך מוט ארוך יותר.')} ${bad.map(b => `${t(b.he)} ${ltr(show(b.len))}`).join(', ')} ${U()}</p>` : ''}
   <div class="sum"><div><b>${bars}</b><span>${t('מוטות לקנות')}, ${ltr(n1(S.bar.barLen / 1000))} ${t('מ׳')}</span></div><div><b>${m(need)}</b><span>${t('מטר פרופיל נחתך')}</span></div><div><b>${pcs}</b><span>${t('חלקים לחיתוך')}</span></div><div><b>${ltr(n1(r.glass.reduce((a, g) => a + g.area, 0)))}</b><span>${t('מ״ר זכוכית')}</span></div></div>
   ${r.warnings.length ? `<div class="note">${r.warnings.map(w => `<p>${he1(w)}</p>`).join('')}</div>` : ''}
   <div class="panel unit">${unitSvg(r, { kind: s.kind, frame: frameT, sash: pv(s, 'sash') }, color().hex, { w: show(r.outer.w), h: show(r.outer.h), alt: esc(nm(s.name)) })}<small>${t('מידה חיצונית של המשקוף, אחרי מרווח התקנה')} (${U()})</small></div>
   <div class="panel"><h2>${t('רשימת חיתוך')}</h2><table><thead><tr><th>${t('נחתך')}</th><th>${t('חלק')}</th><th>${t('אורך')} (${U()})</th><th>${t('כמות')}</th><th>${t('זווית')}</th></tr></thead><tbody>${r.cuts.map(c => { const d = S.done.ids.includes(c.id); return `<tr class="${d ? 'done' : ''}"><td><input type="checkbox" data-tick="${c.id}" ${d ? 'checked' : ''} aria-label="${t('נחתך')}: ${t(c.he)}"></td><td>${t(c.he)}</td><td><b>${ltr(show(c.len))}</b></td><td><b>${ltr('×' + c.qty)}</b></td><td>${ltr(c.angle === '45/45' ? '45°' : '90°')}</td></tr>`; }).join('')}</tbody></table></div>
   <div class="panel"><h2>${t('חומר לקנות')}</h2><table><thead><tr><th>${t('פרופיל')}</th><th>${t('מוטות')}</th><th>${t('נדרש (מ׳)')}</th><th>${t('פחת')}</th></tr></thead><tbody>${plan.map(g => `<tr><td>${t('פרופיל')} ${t(g.he)}</td><td><b>${g.bars.length}</b></td><td>${m(g.bars.reduce((a, b) => a + b.used, 0))}</td><td>${ltr(g.totalWastePct + '%')}</td></tr>`).join('')}</tbody></table></div>
-  <div class="panel"><h2>${t('איך לחתוך כל מוט')}</h2>${plan.map(g => `<div><h3>${t('פרופיל')} ${t(g.he)}</h3>${group(g.bars).map(({ b, k }) => `<div class="bar"><small>${ltr('×' + k)} · ${t('נשאר')} ${ltr(show(b.waste))} ${U()}</small><div class="stock">${b.pieces.map(p => `<i style="width:${p.len / g.barLen * 100}%" title="${show(p.len)}">${p.len / g.barLen > .07 ? show(p.len) : ''}</i>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
+  <div class="panel"><h2>${t('איך לחתוך כל מוט')}</h2>${plan.map(g => `<div><h3>${t('פרופיל')} ${t(g.he)}</h3>${group(g.bars).map(({ b, k }) => `<div class="bar"><small>${ltr('×' + k)} · ${t('נשאר')} ${ltr(show(b.left ?? b.waste))} ${U()}</small><div class="stock">${b.pieces.map(p => `<i style="width:${p.len / g.barLen * 100}%" title="${show(p.len)}">${p.len / g.barLen > .07 ? show(p.len) : ''}</i>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
   <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))"><div class="panel"><h2>${t('זכוכית')}</h2><table>${r.glass.map(g => `<tr><td>${t(g.he)}</td><td><b>${ltr(show(g.w) + ' × ' + show(g.h))}</b></td><td>${ltr('×' + g.qty)}</td></tr>`).join('')}</table></div><div class="panel"><h2>${t('פרזול')}</h2><table>${r.hardware.map(g => `<tr><td>${t(g.he)}</td><td><b>${ltr(g.qty)}</b> ${t(g.unit)}</td></tr>`).join('')}</table></div></div>
   <div class="row"><button class="btn main" data-a="addunit">${t('הוספה לבחירה שלי')}</button><button class="btn" data-a="copycut">${t('העתקת רשימת החיתוך')}</button></div>`;
   costOut();
 }
 const group = bars => { const m = new Map(); for (const b of bars) { const k = b.pieces.map(p => p.len).join(); m.has(k) ? m.get(k).k++ : m.set(k, { b, k: 1 }); } return [...m.values()]; };
 const cost = () => E.price(last.r, last.plan, S.prices);
-function costOut() { const c = cost(); $('#costout').innerHTML = c.net > 0 ? `<table>${[['חומרים', c.materials], ['עבודה', c.labour], ['רווח', c.margin], ['מע״מ', c.vat]].map(x => `<tr><td>${t(x[0])}</td><td>${money(x[1])}</td></tr>`).join('')}</table><p class="total">${t('סה״כ')} ${money(c.total)}</p>` : `<p><small>${t('הזינו את המחירים שלכם כדי לקבל סכום.')}</small></p>`; }
-const cutText = () => { const { s, r, plan } = last; return [t('אלום גבר'), `${nm(s.name)} ${show(S.cut.w)}×${show(S.cut.h)} ${U()} ×${S.cut.qty}`, '', t('רשימת חיתוך') + ':', ...r.cuts.map(c => `${t(c.he)}: ${show(c.len)} ${U()} ×${c.qty} (${c.angle === '45/45' ? '45°' : '90°'})`), '', t('חומר לקנות') + ':', ...plan.map(g => `${t('פרופיל')} ${t(g.he)}: ${g.bars.length} ${t('מוטות')} × ${n1(g.barLen / 1000)} ${t('מ׳')}`), '', t('זכוכית') + ':', ...r.glass.map(g => `${show(g.w)}×${show(g.h)} ${U()} ×${g.qty}`), ...(s.verified ? [] : ['', t(r.warnings[0])])].join('\n'); };
+function costOut() { const c = cost(); $('#costout').innerHTML = c.incomplete || c.total == null ? `<p class="err" role="alert">${t('חלק מהחלקים ארוכים מהמוט. אין מחיר עד לתיקון.')}</p>` : c.net > 0 ? `<table>${[['חומרים', c.materials], ['עבודה', c.labour], ['רווח', c.margin], ['מע״מ', c.vat]].map(x => `<tr><td>${t(x[0])}</td><td>${money(x[1])}</td></tr>`).join('')}</table><p class="total">${t('סה״כ')} ${money(c.total)}</p>` : `<p><small>${t('הזינו את המחירים שלכם כדי לקבל סכום.')}</small></p>`; }
+const cutText = () => { const { s, r, plan } = last; return [t('אלום גבר'), `${nm(s.name)} ${show(S.cut.w)}×${show(S.cut.h)} ${U()} ×${S.cut.qty}`, '', t('רשימת חיתוך') + ':', ...r.cuts.map(c => `${t(c.he)}: ${show(c.len)} ${U()} ×${c.qty} (${c.angle === '45/45' ? '45°' : '90°'})`), ...(E.unplaced(last.plan).length ? ['', t('חלק מהחלקים ארוכים מהמוט. אין מחיר עד לתיקון.') + ' ' + E.unplaced(last.plan).map(b => `${t(b.he)} ${show(b.len)} ${U()}`).join(', ')] : []), '', t('חומר לקנות') + ':', ...plan.map(g => `${t('פרופיל')} ${t(g.he)}: ${g.bars.length} ${t('מוטות')} × ${n1(g.barLen / 1000)} ${t('מ׳')}`), '', t('זכוכית') + ':', ...r.glass.map(g => `${show(g.w)}×${show(g.h)} ${U()} ×${g.qty}`), ...(s.verified ? [] : ['', t(r.warnings[0])])].join('\n'); };
 
 /* ---- photo measuring ---- */
 const REFS = { a4: [210, 297], a3: [297, 420] };
 let ph = null;
 const refMm = () => REFS[S.ref] || [S.refW * 10, S.refH * 10];
-V.measure = () => `<div class="wrap"><h1>${t('מדידת הפתח')}</h1><div class="two"><div class="wrap" style="padding:0;margin:0"><form class="panel" id="manual"><h2>${t('מידה בסרט מדידה')}</h2><p><small>${t('מודדים רוחב וגובה בשלוש נקודות ורושמים את המידה הקטנה.')}</small></p><div class="pair"><label>${t('רוחב')} (${t('ס״מ')})<input class="big" id="mw" type="number" inputmode="decimal" step="any" value="${cm(S.cut.w)}"></label><label>${t('גובה')} (${t('ס״מ')})<input class="big" id="mh" type="number" inputmode="decimal" step="any" value="${cm(S.cut.h)}"></label></div><button class="btn main">${t('המשך לחיתוך')}</button></form>
+V.measure = () => `<div class="wrap"><h1>${t('מדידת הפתח')}</h1><div class="two"><div class="wrap" style="padding:0;margin:0"><form class="panel" id="manual"><h2>${t('מידה בסרט מדידה')}</h2><p><small>${t('מודדים רוחב וגובה בשלוש נקודות ורושמים את המידה הקטנה.')}</small></p><div class="pair"><label>${t('רוחב')} (${t('ס״מ')})<input class="big" id="mw" type="number" inputmode="decimal" step="any" value="${esc(S.tape.w !== '' ? S.tape.w : cm(S.cut.w))}"></label><label>${t('גובה')} (${t('ס״מ')})<input class="big" id="mh" type="number" inputmode="decimal" step="any" value="${esc(S.tape.h !== '' ? S.tape.h : cm(S.cut.h))}"></label></div><button class="btn main">${t('המשך לחיתוך')}</button></form>
   <div class="panel"><h2>${t('מדידה מתמונה')}</h2><p>${t('מדביקים דף A4 שטוח במישור הפתח, עומדים ישר מולו ומצלמים. גוררים את הפינות אל הדף ואל הפתח.')}</p><label>${t('מה צילמתם ליד הפתח?')}<select id="ref">${[['a4', t('דף') + ' A4'], ['a3', t('דף') + ' A3'], ['own', t('מלבן במידה ידועה')]].map(([k, l]) => `<option value="${k}" ${S.ref === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
   ${S.ref === 'own' ? `<div class="pair">${field('refW', t('רוחב') + ` (${t('ס״מ')})`, S.refW)}${field('refH', t('גובה') + ` (${t('ס״מ')})`, S.refH)}</div>` : ''}
   <div class="pair"><button class="btn main" data-a="camera">${t('צילום')}</button><button class="btn" data-a="library">${t('בחירת תמונה')}</button></div><button class="link" data-a="demo">${t('לנסות עם תמונה לדוגמה')}</button><input id="cam" type="file" accept="image/*" capture="environment" hidden><input id="lib" type="file" accept="image/*" hidden><small>${t('התמונה נשארת במכשיר ולא נשלחת.')}</small></div></div>
@@ -167,14 +167,14 @@ function demo() {
 const priced = () => S.list.some(x => +x.price > 0);
 V.choice = () => `<div class="wrap"><h1>${t('הבחירה שלי')}</h1>${S.list.length ? `<div id="lines" class="wrap" style="padding:0;margin:0">${S.list.map((x, i) => { const it = C.items.find(k => k.id === x.item), s = C.systems.find(k => k.id === x.sys), c = C.colors.find(k => k.id === x.color) || color(); return `<div class="line"><div class="art">${draw(it ? it.draw : s ? s.draw : 'fixed', c.hex)}</div><div><b>${esc(label(x))}</b><br><small><i class="chip" style="background:${c.hex}"></i> ${colorName(c)}</small><div class="fields">${field('w-' + i, `${t('רוחב')} (${t('ס״מ')})`, x.w ? cm(x.w) : '')}${field('h-' + i, `${t('גובה')} (${t('ס״מ')})`, x.h ? cm(x.h) : '')}${field('q-' + i, t('כמות'), x.qty)}</div></div><button class="link" data-a="del" data-v="${i}">${t('הסרה')}</button></div>`; }).join('')}</div>
   <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))"><div class="panel"><h2>${t('שליחה לאלום גבר')}</h2><label>${t('שם')}<input id="who-name" autocomplete="name" value="${esc(S.who.name)}"></label><label>${t('טלפון')}<input id="who-phone" type="tel" dir="ltr" autocomplete="tel" value="${esc(S.who.phone)}"></label><label>${t('הערות')}<textarea id="who-note" rows="2">${esc(S.who.note)}</textarea></label><a class="btn main" id="wa" target="_blank" rel="noopener">${t('שליחה בוואטסאפ')}</a><button class="btn" data-a="copylist">${t('העתקת הטקסט')}</button><small>${t('טלפון')}: ${ltr(PHONE)}</small></div>
-  <details class="panel" ${priced() ? 'open' : ''}><summary>${t('הצעת מחיר (לבעל העסק)')}</summary>${S.list.map((x, i) => field('pr-' + i, `${esc(label(x))}, ${t('מחיר ליחידה לפני מע״מ (₪)')}`, x.price)).join('')}<p class="total" id="qt"></p><a class="btn" id="wac" target="_blank" rel="noopener">${t('שליחת ההצעה ללקוח בוואטסאפ')}</a><small>${t('נשלחת למספר הטלפון שמופיע בטופס.')}</small></details></div>` : `<div class="panel"><p>${t('עוד לא בחרתם דגם. עברו לקטלוג, בחרו צבע ולחצו "זה מוצא חן בעיניי".')}</p><div><a class="btn main" href="#catalog">${t('לקטלוג')}</a></div></div>`}</div>`;
+  <details class="panel" id="quote" ${priced() ? 'open' : ''}><summary>${t('הצעת מחיר (לבעל העסק)')}</summary>${S.list.map((x, i) => field('pr-' + i, `${esc(label(x))}, ${t('מחיר ליחידה לפני מע״מ (₪)')}`, x.price)).join('')}<p class="total" id="qt"></p><a class="btn" id="wac" target="_blank" rel="noopener">${t('שליחת ההצעה ללקוח בוואטסאפ')}</a><small>${t('נשלחת למספר הטלפון שמופיע בטופס.')}</small></details></div>` : `<div class="panel"><p>${t('עוד לא בחרתם דגם. עברו לקטלוג, בחרו צבע ולחצו "זה מוצא חן בעיניי".')}</p><div><a class="btn main" href="#catalog">${t('לקטלוג')}</a></div></div>`}</div>`;
 const label = x => { const i = C.items.find(k => k.id === x.item), s = C.systems.find(k => k.id === x.sys); return i ? nm(i.name) : s ? nm(s.name) : '-'; };
 const totals = () => { const net = S.list.reduce((a, x) => a + (+x.price || 0) * (+x.qty || 0), 0), vat = net * (+S.prices.vatPct || 0) / 100; return { net, vat, total: net + vat }; };
 function listText(prices) {
   const c2 = v => '₪' + v.toLocaleString('en-US', { maximumFractionDigits: 2 }), T = totals();
   return [prices ? t('הצעת מחיר') + ' - ' + t('אלום גבר') : t('שלום, אלה הדגמים שבחרתי:'), ...S.list.map((x, i) => { const c = C.colors.find(k => k.id === x.color) || color(); return `${i + 1}. ${label(x)}, RAL ${c.ral} ${nm(c.name)}${x.w && x.h ? `, ${cm(x.w)}×${cm(x.h)} ${t('ס״מ')}` : ''}, ×${x.qty}${prices && +x.price ? ', ' + c2(x.price * x.qty) : ''}`; }), ...(prices ? ['', `${t('לפני מע״מ')}: ${c2(T.net)}`, `${t('מע״מ')} ${+S.prices.vatPct || 0}%: ${c2(T.vat)}`, `${t('סה״כ')}: ${c2(T.total)}`] : []), '', S.who.name && `${t('שם')}: ${S.who.name}`, !prices && S.who.phone && `${t('טלפון')}: ${S.who.phone}`, S.who.note && `${t('הערות')}: ${S.who.note}`].filter(x => x || x === '').join('\n').trim();
 }
-const intl = p => { const d = String(p).replace(/\D/g, ''); return d.startsWith('0') ? '972' + d.slice(1) : d; };
+const intl = p => { let d = String(p).replace(/\D/g, '').replace(/^00/, ''); if (d.startsWith('972')) d = d.slice(3).replace(/^0/, ''); else d = d.replace(/^0/, ''); return '972' + d; };
 function choiceOut() {
   if (!S.list.length) return; const p = intl(S.who.phone), ok = p.length > 8 && priced();
   $('#wa').href = `https://wa.me/${intl(PHONE)}?text=${encodeURIComponent(listText(false))}`;
@@ -200,7 +200,8 @@ const go = v => { $('#finder').close(); view() === v ? render(true) : location.h
 
 /* ---- wiring ---- */
 const after = { catalog: items, colors: wall, cut: cutOut, measure: photoOut, choice: choiceOut };
-function render(top) { shell(); $('#main').innerHTML = V[view()](); after[view()]?.(); if (top) $('#main').scrollTop = 0; }
+let shown = null;
+function render(top) { const o = {}; if (!top && shown === view()) document.querySelectorAll('#main details[id]').forEach(d => o[d.id] = d.open); shell(); $('#main').innerHTML = V[view()](); shown = view(); for (const id in o) { const d = $('#' + id); if (d) d.open = o[id]; } after[view()]?.(); if (top) $('#main').scrollTop = 0; }
 async function copy(s) { try { await navigator.clipboard.writeText(s); toast(t('הועתק')); } catch { toast(t('ההעתקה נחסמה בדפדפן')); } }
 const act = {
   search: openFind, shutfind: () => $('#finder').close(), goitem: v => { $('#finder').close(); sheet(v); }, gocolor: v => { S.color = v; S.cq = ''; S.fam = C.colors.find(c => c.id === v).fam; go('colors'); },
@@ -210,19 +211,19 @@ const act = {
   color: v => { S.color = v; if ($('#sheet').open) sheet(openId); const w = view(); if (w === 'home') { $('#rack').innerHTML = rack(color().hex); } if (w === 'colors') wall(); else if (w === 'cut') cutOut(); else if (w === 'catalog') { items(); $('#cname').innerHTML = colorName(color()); } press('color', v); },
   open: v => sheet(v), shut: () => $('#sheet').close(),
   pick: () => { S.list.push({ item: openId, color: S.color, qty: 1 }); $('#sheet').close(); shell(); toast(t('נוסף לבחירה שלי')); },
-  calcthis: () => { const i = C.items.find(x => x.id === openId); setSys(i.system); $('#sheet').close(); location.hash = 'cut'; },
+  calcthis: () => { const i = C.items.find(x => x.id === openId); setSys(i.system); if (i.id === 'door-glass') S.cut.panels = 1; $('#sheet').close(); location.hash = 'cut'; },
   unit: v => { S.unit = v; render(); }, undo: () => { undo?.(); undo = null; $('#toast').classList.remove('on'); save(); render(); },
-  reset: () => { const p = S.params[S.cut.sys], b = S.bar; delete S.params[S.cut.sys]; S.bar = { ...def.bar }; render(); $('#settings').open = true; toast(t('ההגדרות אופסו'), () => { S.params[S.cut.sys] = p; S.bar = b; }); },
-  addunit: () => { const c = cost(), q = S.cut.qty; S.list.push({ sys: S.cut.sys, color: S.color, w: S.cut.w, h: S.cut.h, qty: q, price: c.net > 0 ? Math.round(c.net / q * 100) / 100 : '' }); shell(); toast(t('נוסף לבחירה שלי')); },
+  reset: () => { const sid = S.cut.sys, p = S.params[sid], b = S.bar; delete S.params[sid]; S.bar = { ...def.bar }; render(); $('#settings').open = true; toast(t('ההגדרות אופסו'), () => { p ? S.params[sid] = p : delete S.params[sid]; S.bar = b; }); },
+  addunit: () => { const c = cost(), q = S.cut.qty; S.list.push({ sys: S.cut.sys, color: S.color, w: S.cut.w, h: S.cut.h, qty: q, price: !c.incomplete && c.net > 0 ? Math.round(c.net / q * 100) / 100 : '' }); shell(); toast(t('נוסף לבחירה שלי')); },
   copycut: () => copy(cutText()), copylist: () => copy(listText(false)),
   del: v => { const [x] = S.list.splice(+v, 1); render(); toast(t('הוסר מהרשימה'), () => S.list.splice(+v, 0, x)); },
   camera: () => $('#cam').click(), library: () => $('#lib').click(), demo,
-  usephoto: () => { $('#mw').value = cm(ph.res.w); $('#mh').value = cm(ph.res.h); $('#manual').scrollIntoView({ block: 'start' }); $('#mw').focus({ preventScroll: true }); }
+  usephoto: () => { $('#mw').value = S.tape.w = cm(ph.res.w); $('#mh').value = S.tape.h = cm(ph.res.h); $('#manual').scrollIntoView({ block: 'start' }); $('#mw').focus({ preventScroll: true }); }
 };
 const press = (a, v) => document.querySelectorAll(`[data-a=${a}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
 function setSys(id) { const s = C.systems.find(x => x.id === id); S.cut.sys = id; if (!s.panels.includes(S.cut.panels)) S.cut.panels = s.defaultPanels; }
 document.addEventListener('click', e => { if (e.target.tagName === 'DIALOG') return e.target.close(); const b = e.target.closest('[data-a]'); if (b) { act[b.dataset.a](b.dataset.v); save(); } });
-document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'manual') { const w = +$('#mw').value * 10, h = +$('#mh').value * 10; if (w > 0 && h > 0) { S.cut.w = Math.round(w); S.cut.h = Math.round(h); save(); location.hash = 'cut'; } else toast(t('יש להזין רוחב וגובה')); } });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'manual') { const w = +$('#mw').value * 10, h = +$('#mh').value * 10; if (w > 0 && h > 0) { S.cut.w = Math.round(w); S.cut.h = Math.round(h); S.tape = { w: '', h: '' }; save(); location.hash = 'cut'; } else toast(t('יש להזין רוחב וגובה')); } });
 document.addEventListener('input', e => {
   const { id, value: v, files } = e.target, k = id.slice(id.indexOf('-') + 1), num = v === '' ? '' : Math.max(0, +v), mm = x => Math.round(x * (S.unit === 'cm' ? 10 : 1));
   if (e.target.dataset.tick) { const d = S.done.ids, i = d.indexOf(e.target.dataset.tick); i < 0 ? d.push(e.target.dataset.tick) : d.splice(i, 1); e.target.closest('tr').classList.toggle('done', i < 0); }
@@ -235,8 +236,9 @@ document.addEventListener('input', e => {
   else if (id.startsWith('p-')) { (S.params[S.cut.sys] ||= {})[k] = num === '' ? null : num; cutOut(); }
   else if (id.startsWith('c-')) { S.prices[k] = num; costOut(); }
   else if (id === 'ref') { S.ref = v; save(); return render(); } else if (id === 'refW' || id === 'refH') { S[id] = num || 0; if (ph) measured(); }
+  else if (id === 'mw' || id === 'mh') S.tape[id[1]] = v;
   else if (id.startsWith('who-')) { S.who[k] = v; choiceOut(); }
-  else if (/^(w|h|q|pr)-\d+$/.test(id)) { const x = S.list[+k], f = id.split('-')[0]; if (f === 'q') x.qty = Math.floor(num) || 1; else if (f === 'pr') x.price = num; else x[f] = num ? Math.round(num * 10) : ''; choiceOut(); }
+  else if (/^(w|h|q|pr)-\d+$/.test(id)) { const x = S.list[+k], f = id.split('-')[0]; if (f === 'q') x.qty = Math.floor(num) || 1; else if (f === 'pr') x.price = num; else { x[f] = num ? Math.round(num * 10) : ''; x.price = ''; const pe = $('#pr-' + k); if (pe) pe.value = ''; } choiceOut(); }
   save();
 });
 let drag = null;

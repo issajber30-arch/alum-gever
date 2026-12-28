@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const R=__dirname+'/../site/',O=__dirname+'/shots/';fs.mkdirSync(O,{recursive:true});
 const T={html:'text/html',css:'text/css',js:'text/javascript',jpg:'image/jpeg'};
-const s=http.createServer((q,r)=>{const f=R+(q.url.split('?')[0].slice(1)||'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]+';charset=utf-8'});r.end(fs.readFileSync(f))}).listen(8123);
+const path=require('path'),RR=path.resolve(R)+path.sep;const s=http.createServer((q,r)=>{const f=path.resolve(R,decodeURIComponent(q.url.split('?')[0].slice(1))||'index.html');if(!f.startsWith(RR)||!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':(T[f.split('.').pop()]||'application/octet-stream')+';charset=utf-8'});r.end(fs.readFileSync(f))}).listen(8123,'127.0.0.1');
 (async()=>{const b=await chromium.launch();const U='http://localhost:8123/';
 for(const [n,w,h,lang,dark] of [['d',1440,900,'he',0],['p',390,844,'ar',0],['t',720,900,'en',1]]){const p=await b.newPage({viewport:{width:w,height:h},colorScheme:dark?'dark':'light'});p.on('pageerror',e=>console.log(n,'ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(n,m.text().slice(0,150)));
 await p.goto(U);await p.click(`[data-a=lang][data-v=${lang}]`);

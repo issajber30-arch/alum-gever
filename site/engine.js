@@ -6,12 +6,13 @@
 
   function calc(o) {
     const s = sys(o.systemId), errors = [], warnings = [];
-    const w = r(+o.w), h = r(+o.h), qty = Math.floor(+o.qty || 1);
+    const w = r(+o.w), h = r(+o.h), qty = o.qty === undefined || o.qty === '' ? 1 : Math.floor(+o.qty);
     const n = +o.panels || (s && s.defaultPanels) || 1;
     const out = { ok: false, errors, warnings, cuts: [], glass: [], hardware: [], panels: [], outer: { w: 0, h: 0 }, area: 0 };
     if (!s) { errors.push('לא נבחרה מערכת'); return out; }
     if (!(w > 0) || !(h > 0)) { errors.push('יש להזין רוחב וגובה'); return out; }
-    if (qty < 1) { errors.push('הכמות חייבת להיות 1 לפחות'); return out; }
+    if (w > 20000 || h > 20000) { errors.push('המידה גדולה מדי (עד 20 מטר)'); return out; }
+    if (!(qty >= 1) || qty > 999) { errors.push('הכמות חייבת להיות 1 לפחות'); return out; }
     if (s.panels.indexOf(n) < 0) { errors.push('מספר הכנפיים לא מתאים למערכת'); return out; }
     const p = {};
     for (const d of s.params) {
@@ -23,10 +24,10 @@
 
     const W = w - 2 * p.gap, H = h - (s.kind === 'shower' ? p.gap : 2 * p.gap);
     const cut = (profile, he, len, count, angle, pos) =>
-      out.cuts.push({ id: profile + '-' + pos + '-' + out.cuts.length, profile, he, len: r(len), qty: count * qty, angle, pos });
+      out.cuts.push({ id: profile + '-' + pos + '-' + out.cuts.length, profile, he, len: Math.floor(len + 1e-9), qty: count * qty, angle, pos }); // round down: a piece is never longer than calculated
     const pane = (he, gw, gh, count) =>
       out.glass.push({ he, w: Math.floor(gw), h: Math.floor(gh), qty: count * qty, area: Math.floor(gw) * Math.floor(gh) / 1e6 * count * qty });
-    const hw = (he, count, unit) => out.hardware.push({ he, qty: count * qty, unit: unit || 'יח׳' });
+    const hw = (he, count, unit) => out.hardware.push({ he, qty: unit === 'מ׳' ? r(count * qty * 10) / 10 : count * qty, unit: unit || 'יח׳' });
     out.outer = { w: W, h: H };
 
     if (s.kind === 'sliding') {
@@ -37,16 +38,18 @@
       // n sashes cover the clear width; each meeting point overlaps. Four sashes meet head-on in the middle.
       const meets = n === 4 ? 2 : n - 1;
       const sw = (iw + meets * p.overlap) / n, sh = ih - p.sashH;
+      if (!(p.rebate > 0 && p.rebate < p.sash)) { errors.push('כניסת הזכוכית חייבת להיות גדולה מ־0 וקטנה מרוחב פרופיל הכנף'); return out; }
       cut('sash', 'כנף אופקי', sw, 2 * n, '45/45', 'sash-h');
       cut('sash', 'כנף אנכי', sh, 2 * n, '45/45', 'sash-v');
       pane('זכוכית כנף', sw - 2 * p.sash + 2 * p.rebate, sh - 2 * p.sash + 2 * p.rebate, n);
       let x = p.frame;
       for (let i = 0; i < n; i++) {
-        out.panels.push({ x: r(x), y: r(p.frame), w: r(sw), h: r(ih), opens: i < n / 2 ? 'right' : 'left' });
+        out.panels.push({ x: r(x), y: r(p.frame), w: r(sw), h: r(ih), opens: (n === 4 ? i % 2 === 0 : i < n / 2) ? 'right' : 'left' });
         x += sw - (n === 4 && i === 1 ? 0 : p.overlap);
       }
       hw('גלגלים', 2 * n); hw('ידית / סגר', n === 4 ? 1 : n - 1);
       hw('מברשת איטום', r((2 * n * (sw + sh)) / 100) / 10, 'מ׳');
+      if (n === 4) warnings.push('בהזזה ב־4 כנפיים יש לאשר מול ספק הפרופילים את פרופיל המפגש האמצעי ואת מספר הידיות.');
       if (sh > 0 && sw / sh > 1.5) warnings.push('הכנף רחבה ביחס לגובה. כדאי לבדוק מגבלות יצרן.');
     } else if (s.kind === 'casement' || s.kind === 'fixed') {
       cut('frame', 'משקוף אופקי', W, 2, '45/45', 'top');
@@ -59,20 +62,23 @@
         cut('sash', 'כנף אופקי', sw, 2 * n, '45/45', 'sash-h');
         cut('sash', 'כנף אנכי', sh, 2 * n, '45/45', 'sash-v');
       }
-      const iW = fixed ? iw : sw - 2 * p.sash, iH = fixed ? ih : sh - 2 * p.sash;
-      cut('bead', 'סרגל זיגוג אופקי', iW, 2 * n, '90/90', 'sash-h');
-      cut('bead', 'סרגל זיגוג אנכי', iH - 2 * p.bead, 2 * n, '90/90', 'sash-v');
+      // Pocket PW x PH is the clear opening. Beads (butt joints) frame it: horizontals run the full PW, verticals fit between them (PH - 2*bead),
+      // so the four beads close the pocket exactly. Sight opening = pocket - 2*bead; glass = sight + 2*rebate sits under the bead, so it fits the pocket only if rebate < bead.
+      const PW = fixed ? iw : sw - 2 * p.sash, PH = fixed ? ih : sh - 2 * p.sash, iW = PW - 2 * p.bead, iH = PH - 2 * p.bead;
+      if (!(p.rebate > 0 && p.rebate < p.bead)) { errors.push('כניסת הזכוכית חייבת להיות גדולה מ־0 וקטנה מגובה סרגל הזיגוג'); return out; }
+      cut('bead', 'סרגל זיגוג אופקי', PW, 2 * n, '90/90', 'sash-h');
+      cut('bead', 'סרגל זיגוג אנכי', PH - 2 * p.bead, 2 * n, '90/90', 'sash-v');
       pane(fixed ? 'זכוכית קבועה' : 'זכוכית כנף', iW + 2 * p.rebate, iH + 2 * p.rebate, n);
       for (let i = 0; i < n; i++) out.panels.push({ x: r(p.frame + i * (iw + p.mullion)), y: r(p.frame), w: r(iw), h: r(ih), opens: fixed ? 'fixed' : i % 2 ? 'right' : 'left' });
       if (!fixed) { hw('צירים', (sh > 1400 ? 3 : 2) * n); hw('ידית', n); }
-      hw('גומי איטום', r(2 * n * (iW + iH) / 100) / 10, 'מ׳');
+      hw('גומי איטום', r(2 * n * (PW + PH) / 100) / 10, 'מ׳');
     } else if (s.kind === 'shower') {
       // Panels hang between two wall channels; the glass is cut square.
       cut('wall', 'פרופיל קיר', H, 2, '90/90', 'side');
       cut('track', 'מסילה עליונה', W - 2 * p.wall, 1, '90/90', 'top');
       cut('sill', 'סף תחתון', W - 2 * p.wall, 1, '90/90', 'bottom');
       const iw = W - 2 * p.wall, gw = (iw + (n - 1) * p.overlap) / n, gh = H - p.top - p.bottom;
-      pane('זכוכית מחוסמת', gw, gh, n);
+      pane('זכוכית מחוסמת', gw + 2 * p.bite / n, gh, n); // glass only: bite goes into the wall profiles, tracks unchanged
       for (let i = 0; i < n; i++) out.panels.push({ x: r(p.wall + i * (gw - p.overlap)), y: r(p.top), w: r(gw), h: r(gh), opens: i === 0 && n > 1 ? 'fixed' : 'left' });
       const moving = Math.max(1, n - 1);
       hw('גלגלים', 2 * moving); hw('ידית', moving); hw('פס איטום', r(gh * n / 100) / 10, 'מ׳');
@@ -88,37 +94,60 @@
 
   /* First-fit decreasing and best-fit decreasing; keeps whichever needs fewer bars. */
   function optimize(cuts, o) {
-    const L = +o.barLen, kerf = +o.kerf || 0, trim = +o.trim || 0, room = L - 2 * trim, groups = {};
+    // trim = what is cut off each bar end, its own saw cut included; then every piece costs one saw cut
+    const L = +o.barLen, kerf = +o.kerf || 0, trim = +o.trim || 0, bad = !(L > 0 && kerf >= 0 && trim >= 0 && L - 2 * trim > 0), room = bad ? 0 : L - 2 * trim, groups = {};
+    const kf = x => kerf * (x.angle === '45/45' ? Math.SQRT2 : 1); // a 45° saw cut removes kerf*sqrt2 along the bar
     for (const c of cuts) {
       const g = groups[c.profile] || (groups[c.profile] = { he: c.profile === 'wall' ? 'קיר' : c.he.split(' ')[0], list: [] });
-      for (let i = 0; i < c.qty; i++) g.list.push({ id: c.id, len: c.len });
+      for (let i = 0; i < c.qty; i++) g.list.push({ id: c.id, len: c.len, angle: c.angle });
     }
     return Object.keys(groups).map(profile => {
       const list = groups[profile].list.sort((a, b) => b.len - a.len);
-      const unplaced = list.filter(x => x.len > room), fit = list.filter(x => x.len <= room);
+      const unplaced = list.filter(x => bad || x.len + kf(x) > room), fit = bad ? [] : list.filter(x => x.len + kf(x) <= room);
       const pack = best => {
         const bars = [];
         for (const x of fit) {
-          let to = null;
+          let to = null, tight = Infinity;
           for (const b of bars) {
-            const left = room - b.sum - kerf * b.pieces.length - x.len;
+            const left = room - b.sum - b.kerf - x.len - kf(x); // saw cuts already on this bar count too
             if (left < 0) continue;
             if (!best) { to = b; break; }
-            if (!to || left < to.left) { to = b; b.left = left; }
+            if (left < tight) { to = b; tight = left; }
           }
-          if (!to) bars.push(to = { pieces: [], sum: 0 });
-          to.pieces.push(x); to.sum += x.len;
+          if (!to) bars.push(to = { pieces: [], sum: 0, kerf: 0 });
+          to.pieces.push(x); to.sum += x.len; to.kerf += kf(x);
         }
         return bars;
       };
-      const a = pack(false), b = pack(true), bars = (b.length < a.length ? b : a).map(q => ({ pieces: q.pieces, used: q.sum, waste: L - q.sum }));
+      // exact minimum for small groups (branch and bound, capped), heuristics otherwise
+      const exact = h => {
+        if (fit.length > 14 || fit.length < 2) return null;
+        let best = h.length, sol = null, steps = 0;
+        const go = (i, bins) => {
+          if (++steps > 2e5 || bins.length >= best) return;
+          if (i === fit.length) { best = bins.length; sol = bins.map(q => ({ pieces: q.pieces.slice(), sum: q.sum, kerf: q.kerf })); return; }
+          const x = fit[i], need = x.len + kf(x), seen = new Set();
+          for (const q of bins) {
+            const free = room - q.sum - q.kerf;
+            if (free < need || seen.has(free)) continue;
+            seen.add(free); q.pieces.push(x); q.sum += x.len; q.kerf += kf(x); go(i + 1, bins); q.pieces.pop(); q.sum -= x.len; q.kerf -= kf(x);
+          }
+          bins.push({ pieces: [x], sum: x.len, kerf: kf(x) }); go(i + 1, bins); bins.pop();
+        };
+        go(0, []); return sol;
+      };
+      const a = pack(false), b0 = pack(true), h = b0.length < a.length ? b0 : a, b = exact(h) || h, bars = b.map(q => ({ pieces: q.pieces, used: q.sum, waste: L - q.sum, left: r((room - q.sum - q.kerf) * 10) / 10 }));
       const used = bars.reduce((t, q) => t + q.used, 0);
       return { profile, he: groups[profile].he, barLen: L, bars, unplaced, totalWastePct: bars.length ? r((1 - used / (bars.length * L)) * 1000) / 10 : 0 };
     });
   }
 
+  /* pieces longer than the bar, for the UI warning: [{profile, he, id, len}] */
+  function unplaced(plan) { return plan.flatMap(g => g.unplaced.map(x => ({ profile: g.profile, he: g.he, id: x.id, len: x.len }))); }
   function price(res, plan, o) {
     const v = k => +o[k] || 0;
+    const miss = unplaced(plan);
+    if (miss.length) return { incomplete: true, unplaced: miss, materials: null, labour: null, margin: null, net: null, vat: null, total: null };
     const bars = plan.reduce((t, g) => t + g.bars.length, 0), m2 = res.glass.reduce((t, g) => t + g.area, 0);
     const materials = bars * v('barPrice') + m2 * v('glassPerM2') + v('hardware'), labour = v('labour');
     const margin = (materials + labour) * v('marginPct') / 100, net = materials + labour + margin, vat = net * v('vatPct') / 100;
@@ -186,5 +215,5 @@
     const q = project(o, F * 1.15); if (q) add(q, 1);
     return { ok: true, w: r(m.w), h: r(m.h), errMm: Math.max(5, Math.ceil(2 * Math.sqrt(e2))), errors: [] };
   }
-  root.AGEngine = { calc, optimize, price, measurePhoto };
+  root.AGEngine = { calc, optimize, price, unplaced, measurePhoto };
 })(typeof window !== 'undefined' ? window : globalThis);

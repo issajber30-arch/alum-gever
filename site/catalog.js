@@ -233,22 +233,22 @@ const casement = (id, draw, panels, def, ...name) => ({ id, name, he: name[0], k
 
 window.AG_CATALOG = {
   categories: [
-    cat('windows', 'חלונות', 'نوافذ', 'Windows'), cat('doors', 'דלתות', 'أبواب', 'Doors'), cat('showers', 'מקלחונים', 'كبائن حمّام', 'Showers'),
+    cat('windows', 'חלונות', 'نوافذ', 'Windows'), cat('doors', 'דלתות', 'أبواب', 'Doors'), cat('showers', 'מקלחונים', 'كبائن دوش', 'Showers'),
     cat('outdoor', 'פרגולות ומעקות', 'برجولات ودرابزين', 'Pergolas and railings'), cat('shade', 'תריסים ורשתות', 'أباجورات ومناخل', 'Shutters and screens'),
     cat('facades', 'חזיתות ומטבחים', 'واجهات ومطابخ', 'Facades and kitchens'), cat('profiles', 'פרופילים', 'بروفيلات', 'Profiles'), cat('hardware', 'פרזול ואיטום', 'إكسسوارات وعزل', 'Hardware and seals')],
   items: [
     it('win-slide', 'windows', 'sliding', ['חלון הזזה', 'نافذة سحّاب', 'Sliding window'], ['כנפיים נעות במסילה, בלי לתפוס מקום בחדר.', 'درف تتحرك على سكة دون أن تأخذ مساحة من الغرفة.', 'Panels run on a track and take no room space.'], 'sliding'),
     it('win-case', 'windows', 'casement', ['חלון פתיחה', 'نافذة مفصلية', 'Casement window'], ['כנף על צירים, נפתחת עד הסוף.', 'درفة على مفصلات تُفتح بالكامل.', 'Hinged sash that opens fully.'], 'casement'),
-    it('win-tilt', 'windows', 'tilt', ['חלון דרייקיפ', 'نافذة قلّاب ومفصلي', 'Tilt and turn window'], ['פתיחה רגילה או הטיה לאוורור.', 'فتح عادي أو إمالة للتهوية.', 'Opens fully or tilts for air.'], 'casement'),
+    it('win-tilt', 'windows', 'tilt', ['חלון דרייקיפ', 'نافذة قلّابة ومفصلية', 'Tilt and turn window'], ['פתיחה רגילה או הטיה לאוורור.', 'فتح عادي أو إمالة للتهوية.', 'Opens fully or tilts for air.'], 'casement'),
     it('win-fix', 'windows', 'fixed', ['חלון קבוע (ויטרינה)', 'نافذة ثابتة (فترينا)', 'Fixed window'], ['זכוכית קבועה, מקסימום אור.', 'زجاج ثابت وأقصى إضاءة.', 'Fixed glass for the most light.'], 'fixed'),
     it('door-slide', 'doors', 'slidedoor', ['דלת הזזה ליציאה', 'باب سحّاب للشرفة', 'Sliding patio door'], ['פתח רחב למרפסת או לגינה.', 'فتحة واسعة للشرفة أو الحديقة.', 'A wide opening to a balcony or garden.'], 'sliding'),
     it('door-glass', 'doors', 'door', ['דלת אלומיניום וזכוכית', 'باب ألمنيوم وزجاج', 'Aluminium and glass door'], ['דלת כנף על צירים.', 'باب بدرفة على مفصلات.', 'Single hinged door.'], 'casement'),
     it('door-solid', 'doors', 'soliddoor', ['דלת פנל אטומה', 'باب مصمت', 'Solid panel door'], ['פנל אלומיניום אטום עם פסים.', 'لوح ألمنيوم مصمت بخطوط.', 'Solid grooved aluminium panel.']),
-    it('sh-front', 'showers', 'shower-front', ['מקלחון חזית', 'كابينة حمّام أمامية', 'Front shower screen'], ['חזית הזזה בין שני קירות.', 'واجهة سحّاب بين جدارين.', 'Sliding front between two walls.'], 'shower'),
-    it('sh-corner', 'showers', 'shower-corner', ['מקלחון פינתי', 'كابينة حمّام زاوية', 'Corner shower'], ['שתי דפנות זכוכית נפגשות בפינה.', 'جانبان من الزجاج يلتقيان في الزاوية.', 'Two glass sides meeting at a corner.']),
+    it('sh-front', 'showers', 'shower-front', ['מקלחון חזית', 'كابينة دوش أمامية', 'Front shower screen'], ['חזית הזזה בין שני קירות.', 'واجهة سحّاب بين جدارين.', 'Sliding front between two walls.'], 'shower'),
+    it('sh-corner', 'showers', 'shower-corner', ['מקלחון פינתי', 'كابينة دوش زاوية', 'Corner shower'], ['שתי דפנות זכוכית נפגשות בפינה.', 'جانبان من الزجاج يلتقيان في الزاوية.', 'Two glass sides meeting at a corner.']),
     it('sh-walk', 'showers', 'shower-walkin', ['מחיצת ווק־אין', 'حاجز زجاجي مفتوح', 'Walk-in screen'], ['מחיצת זכוכית אחת, כניסה פתוחה.', 'لوح زجاج واحد ومدخل مفتوح.', 'One glass panel with an open entry.']),
     it('pergola', 'outdoor', 'pergola', ['פרגולת אלומיניום', 'برجولة ألمنيوم', 'Aluminium pergola'], ['הצללה למרפסת ולגינה.', 'تظليل للشرفة والحديقة.', 'Shade for a balcony or garden.']),
-    it('rail', 'outdoor', 'railing', ['מעקה זכוכית', 'درابزين زجاج', 'Glass railing'], ['מעקה עם מאחז יד מאלומיניום.', 'درابزين بمقبض ألمنيوم.', 'Railing with an aluminium handrail.']),
+    it('rail', 'outdoor', 'railing', ['מעקה זכוכית', 'درابزين زجاج', 'Glass railing'], ['מעקה עם מאחז יד מאלומיניום.', 'درابزين مع كوبستة ألمنيوم.', 'Railing with an aluminium handrail.']),
     it('shutter', 'shade', 'shutter', ['תריס גלילה', 'أباجور لفّ', 'Roller shutter'], ['שלבי אלומיניום, ידני או חשמלי.', 'شرائح ألمنيوم، يدوي أو كهربائي.', 'Aluminium slats, manual or electric.']),
     it('screen', 'shade', 'screen', ['רשת נגד יתושים', 'منخل ضد البعوض', 'Insect screen'], ['רשת הזזה או קבועה.', 'منخل سحّاب أو ثابت.', 'Sliding or fixed mesh.']),
     it('facade', 'facades', 'facade', ['קיר מסך', 'واجهة زجاجية', 'Curtain wall'], ['חזית זכוכית לחנויות ולמבנים.', 'واجهة زجاجية للمحلات والمباني.', 'Glass front for shops and buildings.']),
@@ -257,7 +257,7 @@ window.AG_CATALOG = {
     it('p-sash', 'profiles', 'profile-sash', ['פרופיל כנף', 'بروفيل درفة', 'Sash profile'], ['המסגרת שמחזיקה את הזכוכית.', 'الإطار الذي يحمل الزجاج.', 'The frame that holds the glass.']),
     it('p-mull', 'profiles', 'profile-mullion', ['פרופיל חלוקה (T)', 'بروفيل قاطع (T)', 'Mullion profile (T)'], ['חלוקה בין כנפיים או שדות.', 'فاصل بين الدرف.', 'Divides panels.']),
     it('p-track', 'profiles', 'profile-track', ['פרופיל מסילה', 'بروفيل سكة', 'Track profile'], ['מסילה כפולה להזזה.', 'سكة مزدوجة للسحّاب.', 'Double track for sliding panels.']),
-    it('p-bead', 'profiles', 'profile-bead', ['סרגל זיגוג', 'برواز زجاج', 'Glazing bead'], ['נועל את הזכוכית במקום.', 'يثبّت الزجاج في مكانه.', 'Locks the glass in place.']),
+    it('p-bead', 'profiles', 'profile-bead', ['סרגל זיגוג', 'باركلوز', 'Glazing bead'], ['נועל את הזכוכית במקום.', 'يثبّت الزجاج في مكانه.', 'Locks the glass in place.']),
     it('p-tube', 'profiles', 'profile-tube', ['צינור מלבני', 'أنبوب مستطيل', 'Rectangular tube'], ['לפרגולות, מעקות וקונסטרוקציה קלה.', 'للبرجولات والدرابزين والهياكل الخفيفة.', 'For pergolas, railings and light frames.']),
     it('p-angle', 'profiles', 'profile-angle', ['זווית (L)', 'زاوية (L)', 'Angle (L)'], ['גימור פינות וחיבורים.', 'لتشطيب الزوايا والوصلات.', 'Corner trims and joints.']),
     it('p-u', 'profiles', 'profile-u', ['פרופיל U', 'بروفيل U', 'U channel'], ['תעלה לזכוכית ולקיר.', 'مجرى للزجاج والجدار.', 'Channel for glass and walls.']),
@@ -269,6 +269,6 @@ window.AG_CATALOG = {
     { id: 'sliding', name: ['הזזה', 'سحّاب', 'Sliding'], he: 'הזזה', kind: 'sliding', draw: 'sliding', panels: [2, 3, 4], defaultPanels: 2, verified: false, params: [gap(5), frame(45), sash(55), overlap(50), p('sashH', 10, 0, 100, 'הורדת גובה לכנף', 'خصم ارتفاع الدرفة', 'Sash height deduction'), rebate(10)] },
     casement('casement', 'casement', [1, 2, 3], 2, 'פתיחה על צירים', 'مفصلي', 'Hinged'),
     { ...casement('fixed', 'fixed', [1, 2, 3], 1, 'קבוע', 'ثابت', 'Fixed'), kind: 'fixed' },
-    { id: 'shower', name: ['מקלחון חזית', 'كابينة حمّام أمامية', 'Front shower'], he: 'מקלחון חזית', kind: 'shower', draw: 'shower-front', panels: [2, 3], defaultPanels: 2, verified: false, params: [gap(3), p('wall', 25, 5, 80, 'רוחב פרופיל קיר', 'عرض بروفيل الجدار', 'Wall profile width'), overlap(40), p('top', 45, 0, 150, 'הורדת זכוכית מלמעלה', 'خصم الزجاج من الأعلى', 'Glass deduction at top'), p('bottom', 15, 0, 100, 'הורדת זכוכית מלמטה', 'خصم الزجاج من الأسفل', 'Glass deduction at bottom')] }]
+    { id: 'shower', name: ['מקלחון חזית', 'كابينة دوش أمامية', 'Front shower'], he: 'מקלחון חזית', kind: 'shower', draw: 'shower-front', panels: [2, 3], defaultPanels: 2, verified: false, params: [gap(3), p('wall', 25, 5, 80, 'רוחב פרופיל קיר', 'عرض بروفيل الجدار', 'Wall profile width'), overlap(40), p('top', 45, 0, 150, 'הורדת זכוכית מלמעלה', 'خصم الزجاج من الأعلى', 'Glass deduction at top'), p('bottom', 15, 0, 100, 'הורדת זכוכית מלמטה', 'خصم الزجاج من الأسفل', 'Glass deduction at bottom'), p('bite', 10, 0, 30, 'כניסת זכוכית לפרופיל הקיר', 'دخول الزجاج في بروفيل الجدار', 'Glass bite into wall profile')] }]
 };
 }

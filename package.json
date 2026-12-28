@@ -1,0 +1,11 @@
+{
+  "name": "alum-gever",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test.js && node tests/ui.js",
+    "verify": "node tests/dump.js > tests/.dump.jsonl && python3 tests/verify_math.py tests/.dump.jsonl && python3 tests/verify_bars_optimal.py tests/.dump.jsonl"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

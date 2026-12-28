@@ -2,3 +2,7 @@
 node_modules/
 *.mp4
 .env*
+tests/shots/
+video/out-*/
+.omc/
+tests/.dump.jsonl

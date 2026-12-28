@@ -115,3 +115,17 @@ test('/login serves the site page', async () => {
   const r = await t.api.get('/login').expect(200);
   assert.match(r.headers['content-type'], /html/);
 });
+
+test('OWNER_LOGIN=off hides the owner side: /login, codes and owner API', async () => {
+  process.env.OWNER_LOGIN = 'off';
+  try {
+    const r = await t.api.get('/login').expect(302); assert.equal(r.headers.location, '/');
+    assert.deepEqual((await t.api.get('/api/auth/me')).body, { owner: false, configured: false, enabled: false });
+    await t.api.post('/api/auth/start').send({ phone: '0501234567', channel: 'sms' }).expect(404);
+    await t.api.post('/api/auth/verify').send({ phone: '0501234567', code: '123456' }).expect(404);
+    await t.api.get('/api/owner/leads').expect(404);
+    assert.equal(t.twilio.sent.length, 0);
+    await t.api.get('/api/catalog').expect(200);
+  } finally { delete process.env.OWNER_LOGIN; }
+  await t.api.get('/login').expect(200);
+});

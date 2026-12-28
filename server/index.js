@@ -82,15 +82,19 @@ function createApp({ db, twilio, s3 }) {
     res.status(201).json({ id: rows[0].id });
   }));
 
-  app.get('/api/auth/me', wrap(auth.me));
-  app.post('/api/auth/start', wrap(auth.start));
-  app.post('/api/auth/verify', wrap(auth.verify));
+  // OWNER_LOGIN=off hides the whole owner side (login page, codes, owner API) until the owner approves it
+  const loginOff = () => process.env.OWNER_LOGIN === 'off';
+  const gate = (req, res, next) => loginOff() ? res.status(404).json({ error: 'not_found' }) : next();
+  app.get('/api/auth/me', (req, res, next) => loginOff() ? res.json({ owner: false, configured: false, enabled: false }) : next(), wrap(auth.me));
+  app.post('/api/auth/start', gate, wrap(auth.start));
+  app.post('/api/auth/verify', gate, wrap(auth.verify));
   app.post('/api/auth/logout', wrap(auth.logout));
+  app.use('/api/owner', gate);
   app.use('/api/owner', auth.requireOwner, require('./owner')({ db, media }));
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
   app.get('/CONTRACT.md', (req, res) => res.status(404).end());
-  app.get('/login', (req, res) => res.sendFile(require('path').join(SITE, 'index.html'))); // owner login page, the app opens #owner
+  app.get('/login', (req, res, next) => loginOff() ? res.redirect(302, '/') : next(), (req, res) => res.sendFile(require('path').join(SITE, 'index.html'))); // owner login page, the app opens #owner
   app.use(express.static(SITE, { index: 'index.html' }));
 
   // eslint-disable-next-line no-unused-vars

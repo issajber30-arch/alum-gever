@@ -63,7 +63,7 @@
     const D = c.D, cl = q.client || {}, date = (() => { const d = new Date(q.date || q.createdAt || Date.now()); return isNaN(d) ? '' : d.toLocaleDateString('en-GB'); })();
     const cline = [cl.name, cl.phone, cl.address].filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ');
     return `<div class="aq-pn">${pageNo} / ${pages}</div>
-<div class="aq-strip">${c.logoSrc ? `<img src="${esc(c.logoSrc)}" alt="">` : ''}<div><div class="aq-bn">${esc(c.biz.name)}</div><div class="aq-bp">${esc(c.biz.phone)}</div></div><div class="aq-meta">${q.number ? `${esc(D.num)}: <b dir="ltr">${esc(q.number)}</b><br>` : ''}${esc(D.date)}: <span dir="ltr">${esc(date)}</span></div></div>
+<div class="aq-strip">${c.logoSrc ? `<img src="${esc(c.logoSrc)}" alt="">` : ''}<div><div class="aq-bn">${esc(c.biz.name)}</div><div class="aq-bp">${esc(c.biz.phone)}</div>${c.biz.email ? `<div class="aq-bp" dir="ltr">${esc(c.biz.email)}</div>` : ''}</div><div class="aq-meta">${q.number ? `${esc(D.num)}: <b dir="ltr">${esc(q.number)}</b><br>` : ''}${esc(D.date)}: <span dir="ltr">${esc(date)}</span></div></div>
 <div class="aq-t">${esc(q.title || D.title)}</div><div class="aq-s">${esc(q.subtitle || (q.showPrices ? D.subP : D.sub))}</div>
 ${cline ? `<div class="aq-cl">${esc(D.client)}: ${cline}</div>` : ''}${q.color ? `<div class="aq-l">${esc(q.color)}</div>` : ''}${q.notes ? `<div class="aq-l">${esc(q.notes)}</div>` : ''}`;
   }
